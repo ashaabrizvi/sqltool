@@ -1,0 +1,1271 @@
+{
+ "retrieved": "2026-12-15",
+ "members": {
+  "postgres": {
+   "verdict": "base",
+   "text": "Reference dialect: unquoted names fold to lower case, nested block comments, E'' escape strings, dollar quoting.",
+   "urls": [
+    "https://www.postgresql.org/docs/current/sql-syntax-lexical.html"
+   ],
+   "retrieved": "2026-12-15"
+  },
+  "redshift": {
+   "verdict": "partially",
+   "text": "Descends from PostgreSQL 8.0.2 (VERSION() output starts with \"PostgreSQL 8.0.2\"). It is a columnar warehouse that leaves out OLTP features such as secondary indexes, triggers, sequences and table partitioning. PK/FK/unique constraints are informational only. All identifiers, quoted or not, fold to lower case unless enable_case_sensitive_identifier is on.",
+   "urls": [
+    "https://docs.aws.amazon.com/redshift/latest/dg/c_redshift-and-postgres-sql.html",
+    "https://docs.aws.amazon.com/redshift/latest/dg/c_unsupported-postgresql-features.html",
+    "https://docs.aws.amazon.com/redshift/latest/dg/r_VERSION.html"
+   ],
+   "retrieved": "2026-12-15"
+  },
+  "greenplum": {
+   "verdict": "partially",
+   "text": "Greenplum 7 is built on PostgreSQL 12 (Greenplum 6 was on 9.4, and the feature summary page still says 9.4). It is an MPP fork that adds the GPORCA optimizer, external tables and classic partition syntax, so plans and some behavior differ from upstream.",
+   "urls": [
+    "https://techdocs.broadcom.com/us/en/vmware-tanzu/data-solutions/tanzu-greenplum/7/greenplum-database/admin_guide-intro-arch_overview.html",
+    "https://techdocs.broadcom.com/us/en/vmware-tanzu/data-solutions/tanzu-greenplum/7/greenplum-database/install_guide-changes-6-7-landing-page.html"
+   ],
+   "retrieved": "2026-12-15"
+  },
+  "cockroachdb": {
+   "verdict": "partially",
+   "text": "Speaks the PostgreSQL wire protocol (pgwire 3.0) and most of the syntax, but it is its own engine, not a PG fork. Unsupported features include event triggers, column-level privileges, FDWs, XML functions, range types, CREATE DOMAIN and session advisory locks. Some identical inputs behave differently (for example integer shift).",
+   "urls": [
+    "https://docs.cockroachlabs.com/docs/stable/postgresql-compatibility",
+    "https://docs.cockroachlabs.com/docs/v25.4/sql-feature-support"
+   ],
+   "retrieved": "2026-12-15"
+  },
+  "yugabyte": {
+   "verdict": "confirmed",
+   "text": "YSQL reuses a fork of the PostgreSQL query layer (based on PG 15 from v2025.1, originally 11.2), so the parser and lexical rules come from PostgreSQL. Some features tied to single-node PG architecture are not supported in distributed mode.",
+   "urls": [
+    "https://docs.yugabyte.com/stable/architecture/query-layer/",
+    "https://docs.yugabyte.com/stable/faq/compatibility/"
+   ],
+   "retrieved": "2026-12-15"
+  },
+  "timescaledb": {
+   "verdict": "confirmed (but not a dialect)",
+   "text": "It is a PostgreSQL extension, \"without forking or breaking PostgreSQL\" (vendor README), so the SQL dialect is PostgreSQL itself. Its additions are functions and DDL options such as create_hypertable, not grammar. Better shown as \"PostgreSQL + extension\" than as a separate dialect.",
+   "urls": [
+    "https://github.com/timescale/timescaledb"
+   ],
+   "retrieved": "2026-12-15"
+  },
+  "aurora_pg": {
+   "verdict": "confirmed",
+   "text": "A managed, PostgreSQL-compatible edition. Each release maps to a community PG version, and AWS says existing code works \"with little or no modification\". Dialect is the matching PostgreSQL major.",
+   "urls": [
+    "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/CHAP_AuroraOverview.html",
+    "https://docs.aws.amazon.com/rds/latest/auroraextendedcontent/aurora-faq.html",
+    "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/AuroraPostgreSQL.Updates.html"
+   ],
+   "retrieved": "2026-12-15"
+  },
+  "oracle": {
+   "verdict": "base",
+   "text": "No members are listed. Unquoted identifiers are treated as upper case, there is q'..' alternative quoting, hints go in /*+ */, and multi-line comments do not nest.",
+   "urls": [
+    "https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/Database-Object-Names-and-Qualifiers.html"
+   ],
+   "retrieved": "2026-12-15"
+  },
+  "mysql": {
+   "verdict": "base",
+   "text": "Reference dialect: backtick identifiers, backslash escapes by default, /*! */ versioned comments, /*+ */ hints, no nested comments.",
+   "urls": [
+    "https://dev.mysql.com/doc/refman/8.4/en/identifiers.html"
+   ],
+   "retrieved": "2026-12-15"
+  },
+  "mariadb": {
+   "verdict": "partially",
+   "text": "A fork that has diverged. Protocol and connectors stay largely drop-in, but SQL-level differences include JSON stored as LONGTEXT, no -> / ->> operators in the 10.x line, no lateral derived tables, different GTID and auth plugins, and INTERSECT/EXCEPT reserved. MariaDB publishes version-pair difference pages, so the gaps depend on which versions you compare.",
+   "urls": [
+    "https://mariadb.com/docs/release-notes/compatibility-and-differences/mariadb-vs-mysql-compatibility",
+    "https://mariadb.com/docs/server/editions-and-compatibility/comparisons-with-other-databases/incompatibilities-and-feature-differences-between-mariadb-10-11-and-mysql-8"
+   ],
+   "retrieved": "2026-12-15"
+  },
+  "tidb": {
+   "verdict": "partially",
+   "text": "Implements the MySQL protocol and syntax on a distributed engine. It does not support stored procedures/functions, triggers, events, UDFs, FULLTEXT index use (self-managed), SPATIAL, SELECT ... INTO @var, updatable views, SUBPARTITION, descending indexes or SKIP LOCKED.",
+   "urls": [
+    "https://docs.pingcap.com/tidb/stable/mysql-compatibility/"
+   ],
+   "retrieved": "2026-12-15"
+  },
+  "aurora_mysql": {
+   "verdict": "confirmed",
+   "text": "A managed, MySQL-compatible edition that runs existing MySQL code with little or no change. Engine-level differences (for example, no MyISAM) do not change the SQL lexer.",
+   "urls": [
+    "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/CHAP_AuroraOverview.html",
+    "https://docs.aws.amazon.com/rds/latest/auroraextendedcontent/aurora-faq.html"
+   ],
+   "retrieved": "2026-12-15"
+  },
+  "singlestore": {
+   "verdict": "partially",
+   "text": "Implements the MySQL wire protocol and reports a MySQL version for client compatibility, but the engine is different (distributed, rowstore/columnstore). Foreign keys are not enforced, and the vendor's own migration guide warns some queries need rewriting.",
+   "urls": [
+    "https://docs.singlestore.com/db/v9.0/introduction/how-singlestore-works/highly-compatible/",
+    "https://docs.singlestore.com/db/v10/introduction/faqs/general/"
+   ],
+   "retrieved": "2026-12-15"
+  },
+  "snowflake": {
+   "verdict": "base",
+   "text": "Standalone dialect: unquoted identifiers resolve as upper case, backslash escapes in '' strings, $$ dollar-quoted strings.",
+   "urls": [
+    "https://docs.snowflake.com/en/sql-reference/identifiers-syntax"
+   ],
+   "retrieved": "2026-12-15"
+  },
+  "tsql": {
+   "verdict": "base",
+   "text": "Reference dialect: case sensitivity follows collation, [brackets] or \"double quotes\" (QUOTED_IDENTIFIER), nested block comments.",
+   "urls": [
+    "https://learn.microsoft.com/en-us/sql/relational-databases/databases/database-identifiers?view=sql-server-ver17"
+   ],
+   "retrieved": "2026-12-15"
+  },
+  "synapse": {
+   "verdict": "partially",
+   "text": "A T-SQL subset on an MPP engine. Missing: foreign keys, check constraints, computed columns, sequences, triggers, table variables, savepoints and nested/named transactions. Procedure nesting is capped at 8 levels.",
+   "urls": [
+    "https://learn.microsoft.com/en-us/azure/synapse-analytics/sql/overview-features",
+    "https://learn.microsoft.com/en-gb/azure/synapse-analytics/sql-data-warehouse/sql-data-warehouse-develop-stored-procedures"
+   ],
+   "retrieved": "2026-12-15"
+  },
+  "azuresql": {
+   "verdict": "confirmed",
+   "text": "Same engine and core T-SQL. Missing instance-level and cross-database features: USE, three- and four-part names (other than tempdb and the current DB), OPENQUERY, CLR, Agent, server-level triggers and sp_configure.",
+   "urls": [
+    "https://learn.microsoft.com/en-us/azure/azure-sql/database/transact-sql-tsql-differences-sql-server?view=azuresql"
+   ],
+   "retrieved": "2026-12-15"
+  },
+  "bigquery": {
+   "verdict": "base",
+   "text": "Standalone dialect: backtick identifiers, backslash escapes, r'' raw strings, triple-quoted strings, # comments.",
+   "urls": [
+    "https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/lexical"
+   ],
+   "retrieved": "2026-12-15"
+  },
+  "databricks": {
+   "verdict": "base",
+   "text": "ANSI_MODE is on by default for accounts created on or after 2022-10-19; older accounts may default to false. Backtick identifiers, backslash escapes, r'' raw literals, nested bracketed comments.",
+   "urls": [
+    "https://docs.databricks.com/aws/en/sql/language-manual/parameters/ansi_mode",
+    "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-ansi-compliance"
+   ],
+   "retrieved": "2026-12-15"
+  },
+  "sparksql": {
+   "verdict": "confirmed",
+   "text": "Same Spark SQL grammar. In Apache Spark the ANSI default changed: spark.sql.ansi.enabled is true from Spark 4.0 and false in 3.5 and earlier, so overflow and cast errors behave differently depending on version.",
+   "urls": [
+    "https://spark.apache.org/docs/latest/sql-ref-ansi-compliance.html",
+    "https://spark.apache.org/docs/4.0.1/sql-migration-guide.html"
+   ],
+   "retrieved": "2026-12-15"
+  },
+  "hive": {
+   "verdict": "partially",
+   "text": "Databricks aims for Hive metastore, SerDe and UDF compatibility (based on Hive 1.2.1) but not full HiveQL. Missing: writes to Hive bucketed tables, ACID updates, union types, unique join, Hive variables on serverless. With ANSI off, Spark is \"Hive compliant\", so the ANSI setting changes the semantics.",
+   "urls": [
+    "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-hive-compatibility",
+    "https://spark.apache.org/docs/4.0.0/configuration.html"
+   ],
+   "retrieved": "2026-12-15"
+  },
+  "trino": {
+   "verdict": "base",
+   "text": "Double-quoted identifiers, case-insensitive identifiers, no backticks.",
+   "urls": [
+    "https://trino.io/docs/current/language/reserved.html"
+   ],
+   "retrieved": "2026-12-15"
+  },
+  "presto": {
+   "verdict": "partially",
+   "text": "Trino is the renamed PrestoSQL, the Presto founders' fork (renamed December 2020, first release 351). PrestoDB (the Facebook / Linux Foundation line) is a separate project that has since diverged. Client headers, the CLI and package names changed at the rename.",
+   "urls": [
+    "https://trino.io/blog/2020/12/27/announcing-trino.html",
+    "https://trino.io/blog/2021/01/04/migrating-from-prestosql-to-trino.html",
+    "https://trino.io/docs/current/glossary.html"
+   ],
+   "retrieved": "2026-12-15"
+  },
+  "athena": {
+   "verdict": "confirmed",
+   "text": "Engine v3 DML and functions are based on Trino, and AWS adds some functions of its own such as invoker_principal(). DDL is HiveQL-based, so CREATE TABLE syntax is Hive-style rather than Trino. Trino connectors and fault-tolerant execution are not supported.",
+   "urls": [
+    "https://docs.aws.amazon.com/athena/latest/ug/engine-versions-reference-0003.html",
+    "https://docs.aws.amazon.com/athena/latest/ug/functions-env3.html",
+    "https://docs.aws.amazon.com/athena/latest/ug/ddl-sql-reference.html"
+   ],
+   "retrieved": "2026-12-15"
+  },
+  "sqlite": {
+   "verdict": "base",
+   "text": "Embedded database with lenient quoting (\"\", [], and `` ` `` all quote identifiers) and no nested comments.",
+   "urls": [
+    "https://www.sqlite.org/lang_keywords.html",
+    "https://sqlite.org/lang_comment.html"
+   ],
+   "retrieved": "2026-12-15"
+  },
+  "duckdb": {
+   "verdict": "questionable",
+   "text": "DuckDB is not a SQLite fork. Its docs say its dialect \"closely follows the conventions of the PostgreSQL dialect\", listing exceptions such as / returning float and full-match ~. It can attach and read/write SQLite files through the sqlite extension, but that is file-format interop, not dialect kinship.",
+   "urls": [
+    "https://duckdb.org/docs/lts/sql/dialect/postgresql_compatibility",
+    "https://duckdb.org/docs/2.0/core_extensions/sqlite"
+   ],
+   "retrieved": "2026-12-15"
+  }
+ },
+ "functions": [
+  {
+   "concept": "Null substitution (NVL / COALESCE / IFNULL / ISNULL / NVL2)",
+   "note": "NVL, IFNULL and ISNULL take exactly two arguments (T-SQL ISNULL also returns the first argument's type, which can truncate the replacement), COALESCE is the portable variadic form, and NVL2 is native only in Oracle, Snowflake and Databricks.",
+   "forms": {
+    "postgres": "COALESCE(a, b, ...); no NVL or IFNULL (unverified)",
+    "oracle": "NVL(a, b), NVL2(a, if_not_null, if_null), COALESCE(a, b, ...) (unverified)",
+    "mysql": "IFNULL(a, b), COALESCE(a, b, ...) (unverified)",
+    "snowflake": "NVL(a, b) or IFNULL(a, b) (aliases, two args only), NVL2(a, if_not_null, if_null), COALESCE(...)",
+    "tsql": "ISNULL(a, b) (result typed as a, evaluated once), COALESCE(a, b, ...) (CASE type precedence)",
+    "bigquery": "IFNULL(a, b) (synonym for COALESCE(a, b)), COALESCE(...); NVL2 via IF(a IS NOT NULL, x, y)",
+    "databricks": "nvl(a, b), ifnull(a, b), nvl2(a, x, y), coalesce(...)",
+    "trino": "coalesce(a, b, ...); NVL2 via if(a IS NOT NULL, x, y)",
+    "sqlite": "ifnull(a, b) (exactly 2 args), coalesce(a, b, ...) (2 or more args)",
+    "duckdb": "coalesce(...), ifnull(a, b) (two-arg coalesce); nvl not documented"
+   },
+   "sources": [
+    {
+     "url": "https://docs.snowflake.com/en/sql-reference/functions/nvl",
+     "retrieved": "2026-12-15",
+     "verified": true
+    },
+    {
+     "url": "https://docs.snowflake.com/en/sql-reference/functions/nvl2",
+     "retrieved": "2026-12-15",
+     "verified": true
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/sql/t-sql/functions/isnull-transact-sql?view=sql-server-ver17",
+     "retrieved": "2026-12-15",
+     "verified": true
+    },
+    {
+     "url": "https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/conditional_expressions",
+     "retrieved": "2026-12-15",
+     "verified": true
+    },
+    {
+     "url": "https://docs.cloud.google.com/bigquery/docs/migration/oracle-sql",
+     "retrieved": "2026-12-15",
+     "verified": true
+    },
+    {
+     "url": "https://docs.databricks.com/aws/en/sql/language-manual/functions/nvl2",
+     "retrieved": "2026-12-15",
+     "verified": true
+    },
+    {
+     "url": "https://docs.databricks.com/aws/en/sql/language-manual/functions/ifnull",
+     "retrieved": "2026-12-15",
+     "verified": true
+    },
+    {
+     "url": "https://trino.io/docs/current/functions/conditional.html",
+     "retrieved": "2026-12-15",
+     "verified": true
+    },
+    {
+     "url": "https://www.sqlite.org/lang_corefunc.html",
+     "retrieved": "2026-12-15",
+     "verified": true
+    },
+    {
+     "url": "https://duckdb.org/docs/current/sql/functions/utility",
+     "retrieved": "2026-12-15",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "concept": "Row limiting (LIMIT / TOP / FETCH FIRST / ROWNUM)",
+   "note": "Oracle before 12c and T-SQL lack LIMIT, and Oracle documents FETCH FIRST as the simpler replacement for ROWNUM or ROW_NUMBER Top-N queries; prefer FETCH FIRST n ROWS ONLY where supported.",
+   "forms": {
+    "postgres": "LIMIT n OFFSET m; OFFSET m ROWS FETCH FIRST n ROWS ONLY (unverified)",
+    "oracle": "OFFSET m ROWS FETCH {FIRST|NEXT} n {ROWS ONLY|WITH TIES} or n PERCENT (12c+); legacy WHERE ROWNUM <= n",
+    "mysql": "LIMIT n OFFSET m or LIMIT m, n (unverified)",
+    "snowflake": "LIMIT n OFFSET m; FETCH FIRST n ROWS ONLY; TOP n (unverified)",
+    "tsql": "SELECT TOP (n) [WITH TIES]; ORDER BY ... OFFSET m ROWS FETCH NEXT n ROWS ONLY (needs ORDER BY) (unverified)",
+    "bigquery": "LIMIT n OFFSET m (unverified)",
+    "databricks": "LIMIT n OFFSET m (unverified)",
+    "trino": "LIMIT n; OFFSET m FETCH FIRST n ROWS {ONLY|WITH TIES} (unverified)",
+    "sqlite": "LIMIT n OFFSET m (unverified)",
+    "duckdb": "LIMIT n OFFSET m (unverified)"
+   },
+   "sources": [
+    {
+     "url": "https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/SELECT.html",
+     "retrieved": "2026-12-15",
+     "verified": true
+    },
+    {
+     "url": "https://docs.oracle.com/en/database/oracle/oracle-database/18/dwhsg/sql-analysis-reporting-data-warehouses.html",
+     "retrieved": "2026-12-15",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "concept": "String aggregation (LISTAGG / STRING_AGG / GROUP_CONCAT)",
+   "note": "Default separators differ (comma in MySQL, SQLite and BigQuery; none in Oracle, Snowflake, Databricks and Trino), ordering syntax differs (WITHIN GROUP vs ORDER BY inside the call), and MySQL GROUP_CONCAT silently truncates at group_concat_max_len (1024 by default).",
+   "forms": {
+    "postgres": "string_agg(x, ',' ORDER BY x) (delimiter argument required)",
+    "oracle": "LISTAGG(x, ',') WITHIN GROUP (ORDER BY x) (delimiter defaults to NULL, i.e. no separator)",
+    "mysql": "GROUP_CONCAT(x ORDER BY x SEPARATOR ',') (default ',', capped by group_concat_max_len = 1024)",
+    "snowflake": "LISTAGG([DISTINCT] x, ',') WITHIN GROUP (ORDER BY x) (default delimiter '')",
+    "tsql": "STRING_AGG(x, ',') WITHIN GROUP (ORDER BY x) (NULLs skipped with no separator)",
+    "bigquery": "STRING_AGG(x, ',' ORDER BY x) (default delimiter ',')",
+    "databricks": "listagg(x, ',') WITHIN GROUP (ORDER BY x), alias string_agg (default ''); or array_join(collect_list(x), ',') (order not deterministic)",
+    "trino": "listagg(x, ',') WITHIN GROUP (ORDER BY x) (varchar input, default ''); or array_join(array_agg(x ORDER BY x), ',')",
+    "sqlite": "group_concat(x, ',') or string_agg(x, ',') (3.44+), ORDER BY after last arg; default ','",
+    "duckdb": "string_agg(x, ',' ORDER BY x), aliases listagg and group_concat (NULL on empty group)"
+   },
+   "sources": [
+    {
+     "url": "https://www.postgresql.org/docs/9.5/functions-aggregate.html",
+     "retrieved": "2026-12-15",
+     "verified": true
+    },
+    {
+     "url": "https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/LISTAGG.html",
+     "retrieved": "2026-12-15",
+     "verified": true
+    },
+    {
+     "url": "https://dev.mysql.com/doc/refman/8.4/en/aggregate-functions.html",
+     "retrieved": "2026-12-15",
+     "verified": true
+    },
+    {
+     "url": "https://docs.snowflake.com/en/sql-reference/functions/listagg",
+     "retrieved": "2026-12-15",
+     "verified": true
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/sql/t-sql/functions/string-agg-transact-sql?view=sql-server-ver17",
+     "retrieved": "2026-12-15",
+     "verified": true
+    },
+    {
+     "url": "https://docs.databricks.com/aws/en/sql/language-manual/functions/listagg",
+     "retrieved": "2026-12-15",
+     "verified": true
+    },
+    {
+     "url": "https://docs.databricks.com/aws/en/sql/language-manual/functions/string_agg",
+     "retrieved": "2026-12-15",
+     "verified": true
+    },
+    {
+     "url": "https://docs.databricks.com/aws/en/sql/language-manual/functions/collect_list",
+     "retrieved": "2026-12-15",
+     "verified": true
+    },
+    {
+     "url": "https://trino.io/docs/current/functions/aggregate.html",
+     "retrieved": "2026-12-15",
+     "verified": true
+    },
+    {
+     "url": "https://trino.io/docs/current/functions/array.html",
+     "retrieved": "2026-12-15",
+     "verified": true
+    },
+    {
+     "url": "https://www.sqlite.org/lang_aggfunc.html",
+     "retrieved": "2026-12-15",
+     "verified": true
+    },
+    {
+     "url": "https://duckdb.org/docs/2.0/sql/functions/aggregates",
+     "retrieved": "2026-12-15",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "concept": "Date add (DATEADD / DATE_ADD / INTERVAL / ADD_MONTHS / TIMESTAMPADD)",
+   "note": "Argument order flips between dialects (unit first in Snowflake, T-SQL, Trino and Databricks timestampadd; interval second in MySQL and BigQuery), and month addition clamps to month end (Oracle ADD_MONTHS also snaps a month-end input to the target month end).",
+   "forms": {
+    "postgres": "d + 7 (integer days); ts + INTERVAL '1 month' (clamped to end of month)",
+    "oracle": "ADD_MONTHS(d, n) (month-end input gives month-end output); d + n for days (unverified)",
+    "mysql": "DATE_ADD(d, INTERVAL n MONTH), TIMESTAMPADD(MONTH, n, d) (clamped to end of month)",
+    "snowflake": "DATEADD(month, n, d) (TIMESTAMPADD is an alias)",
+    "tsql": "DATEADD(month, n, d) (unverified)",
+    "bigquery": "DATE_ADD(d, INTERVAL n MONTH), TIMESTAMP_ADD(ts, INTERVAL n HOUR), or d + INTERVAL",
+    "databricks": "date_add(d, n) (days); dateadd(MONTH, n, ts) = timestampadd(MONTH, n, ts) (day adjusted to valid date)",
+    "trino": "date_add('month', n, ts) (negative n subtracts); ts + INTERVAL '1' MONTH",
+    "sqlite": "date(d, '+1 month') modifier strings (unverified)",
+    "duckdb": "d + INTERVAL 1 MONTH, date_add(d, INTERVAL 1 MONTH) (unverified)"
+   },
+   "sources": [
+    {
+     "url": "https://www.postgresql.org/docs/current/functions-datetime.html",
+     "retrieved": "2026-12-15",
+     "verified": true
+    },
+    {
+     "url": "https://docs.oracle.com/cd/B10500_01/server.920/a96540/functions5a.htm",
+     "retrieved": "2026-12-15",
+     "verified": true
+    },
+    {
+     "url": "https://dev.mysql.com/doc/refman/8.0/en/date-and-time-functions.html",
+     "retrieved": "2026-12-15",
+     "verified": true
+    },
+    {
+     "url": "https://docs.snowflake.com/en/sql-reference/functions-date-time",
+     "retrieved": "2026-12-15",
+     "verified": true
+    },
+    {
+     "url": "https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/date_functions",
+     "retrieved": "2026-12-15",
+     "verified": true
+    },
+    {
+     "url": "https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/timestamp_functions",
+     "retrieved": "2026-12-15",
+     "verified": true
+    },
+    {
+     "url": "https://docs.databricks.com/aws/en/sql/language-manual/functions/dateadd",
+     "retrieved": "2026-12-15",
+     "verified": true
+    },
+    {
+     "url": "https://docs.databricks.com/aws/en/sql/language-manual/functions/date_add3",
+     "retrieved": "2026-12-15",
+     "verified": true
+    },
+    {
+     "url": "https://docs.databricks.com/aws/en/sql/language-manual/functions/timestampadd",
+     "retrieved": "2026-12-15",
+     "verified": true
+    },
+    {
+     "url": "https://trino.io/docs/current/functions/datetime.html",
+     "retrieved": "2026-12-15",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "concept": "Date difference (DATEDIFF / DATE_DIFF / AGE / MONTHS_BETWEEN)",
+   "note": "Snowflake, T-SQL and BigQuery count unit boundaries crossed (Dec 31 to Jan 1 is 1 year) while Databricks timestampdiff counts whole elapsed units, and argument order differs (MySQL DATEDIFF and BigQuery DATE_DIFF take the end date first).",
+   "forms": {
+    "postgres": "d2 - d1 (integer days); age(ts2, ts1) (symbolic interval, e.g. 43 years 9 mons 27 days)",
+    "oracle": "MONTHS_BETWEEN(d2, d1) (fractional, 31-day month basis); d2 - d1 gives days (unverified)",
+    "mysql": "DATEDIFF(d2, d1) (days only, end first), TIMESTAMPDIFF(unit, d1, d2)",
+    "snowflake": "DATEDIFF(unit, d1, d2) (boundary count: Nov 28 to Dec 5 is 1 month)",
+    "tsql": "DATEDIFF(unit, d1, d2) (int, boundaries crossed, errors on overflow), DATEDIFF_BIG (bigint, 2016+)",
+    "bigquery": "DATE_DIFF(d2, d1, unit) (end first; WEEK starts Sunday, use WEEK(MONDAY) or ISOWEEK), TIMESTAMP_DIFF",
+    "databricks": "datediff(end, start) (days); timestampdiff(unit, start, end) = datediff(unit, start, end) (whole elapsed units)",
+    "trino": "date_diff('day', d1, d2) (unit required; reverse of Hive datediff)",
+    "sqlite": "julianday(d2) - julianday(d1) (unverified)",
+    "duckdb": "date_diff('day', d1, d2) / datediff (boundaries); date_sub (whole units) (unverified)"
+   },
+   "sources": [
+    {
+     "url": "https://www.postgresql.org/docs/current/functions-datetime.html",
+     "retrieved": "2026-12-15",
+     "verified": true
+    },
+    {
+     "url": "https://docs.oracle.com/en/database/oracle/oracle-database/21/sqlrf/MONTHS_BETWEEN.html",
+     "retrieved": "2026-12-15",
+     "verified": true
+    },
+    {
+     "url": "https://dev.mysql.com/doc/refman/8.0/en/date-and-time-functions.html",
+     "retrieved": "2026-12-15",
+     "verified": true
+    },
+    {
+     "url": "https://docs.snowflake.com/en/sql-reference/functions/datediff",
+     "retrieved": "2026-12-15",
+     "verified": true
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/sql/t-sql/functions/datediff-transact-sql?view=sql-server-2017",
+     "retrieved": "2026-12-15",
+     "verified": true
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/sql/t-sql/functions/datediff-big-transact-sql?view=sql-server-ver17",
+     "retrieved": "2026-12-15",
+     "verified": true
+    },
+    {
+     "url": "https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/date_functions",
+     "retrieved": "2026-12-15",
+     "verified": true
+    },
+    {
+     "url": "https://docs.databricks.com/aws/en/sql/language-manual/functions/datediff",
+     "retrieved": "2026-12-15",
+     "verified": true
+    },
+    {
+     "url": "https://docs.databricks.com/aws/en/sql/language-manual/functions/timestampdiff",
+     "retrieved": "2026-12-15",
+     "verified": true
+    },
+    {
+     "url": "https://trino.io/docs/current/functions/datetime.html",
+     "retrieved": "2026-12-15",
+     "verified": true
+    },
+    {
+     "url": "https://trino.io/docs/current/appendix/from-hive.html",
+     "retrieved": "2026-12-15",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "concept": "Current timestamp (NOW / SYSDATE / GETDATE / CURRENT_TIMESTAMP / SYSTIMESTAMP)",
+   "note": "Functions differ in time zone (server OS vs session vs UTC), return type (DATE vs TIMESTAMP vs datetime) and whether they are fixed at transaction or statement start; none of this row could be confirmed this session.",
+   "forms": {
+    "postgres": "now() = CURRENT_TIMESTAMP (transaction start), clock_timestamp() (wall clock) (unverified)",
+    "oracle": "SYSDATE (DB server OS time, DATE), SYSTIMESTAMP, CURRENT_TIMESTAMP / LOCALTIMESTAMP (session time zone) (unverified)",
+    "mysql": "NOW() = CURRENT_TIMESTAMP (statement start), SYSDATE() (execution time) (unverified)",
+    "snowflake": "CURRENT_TIMESTAMP(), GETDATE(), SYSDATE() (UTC, TIMESTAMP_NTZ) (unverified)",
+    "tsql": "GETDATE() = CURRENT_TIMESTAMP (datetime), SYSDATETIME() (datetime2), GETUTCDATE() (unverified)",
+    "bigquery": "CURRENT_TIMESTAMP() (UTC), CURRENT_DATETIME([tz]) (unverified)",
+    "databricks": "current_timestamp(), now() (unverified)",
+    "trino": "current_timestamp, now(), localtimestamp (unverified)",
+    "sqlite": "CURRENT_TIMESTAMP or datetime('now') (UTC text) (unverified)",
+    "duckdb": "current_timestamp, now(), get_current_timestamp() (unverified)"
+   },
+   "sources": [
+    {
+     "url": "unverified",
+     "retrieved": "2026-12-15",
+     "verified": false
+    }
+   ]
+  },
+  {
+   "concept": "String concatenation (|| / CONCAT / +)",
+   "note": "Oracle treats '' as NULL so 'a' || NULL returns 'a', most other dialects return NULL from || when any operand is NULL, T-SQL + depends on CONCAT_NULL_YIELDS_NULL while the new T-SQL || always yields NULL, and in MySQL || is logical OR unless PIPES_AS_CONCAT is set.",
+   "forms": {
+    "postgres": "a || b (NULL if any operand NULL); concat(a, b) ignores NULLs (unverified)",
+    "oracle": "a || b or CONCAT(a, b); NULL only if both operands NULL (zero-length string is NULL)",
+    "mysql": "CONCAT(a, b) (NULL if any arg NULL), CONCAT_WS(sep, ...); || is OR unless sql_mode PIPES_AS_CONCAT (unverified)",
+    "snowflake": "a || b, CONCAT(a, b) (NULL if any NULL), CONCAT_WS (unverified)",
+    "tsql": "a || b (SQL Server 2025 / Azure SQL MI update policy; always ANSI, NULL if any input NULL); a + b (honours CONCAT_NULL_YIELDS_NULL); CONCAT(a, b) treats NULL as empty (unverified)",
+    "bigquery": "a || b, CONCAT(a, b) (NULL if any NULL) (unverified)",
+    "databricks": "concat_ws(sep, ...) ignores NULLs; a || b and concat(a, b) return NULL if any NULL (unverified)",
+    "trino": "a || b, concat(a, b) (unverified)",
+    "sqlite": "a || b (NULL if any NULL); concat() and concat_ws() in newer versions (unverified)",
+    "duckdb": "a || b (NULL if any NULL), concat(a, b) (skips NULLs) (unverified)"
+   },
+   "sources": [
+    {
+     "url": "https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/Nulls.html",
+     "retrieved": "2026-12-15",
+     "verified": true
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/sql/t-sql/language-elements/string-concatenation-pipes-transact-sql?view=sql-server-ver17",
+     "retrieved": "2026-12-15",
+     "verified": true
+    },
+    {
+     "url": "https://docs.databricks.com/aws/en/sql/language-manual/functions/concat_ws",
+     "retrieved": "2026-12-15",
+     "verified": true
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/sql/t-sql/functions/concat-transact-sql?view=sql-server-ver17",
+     "retrieved": "2026-12-15",
+     "verified": false
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/sql/t-sql/language-elements/string-concatenation-transact-sql?view=sql-server-ver17",
+     "retrieved": "2026-12-15",
+     "verified": false
+    }
+   ]
+  },
+  {
+   "concept": "Substring (SUBSTR / SUBSTRING)",
+   "note": "All dialects are 1-based, but behaviour for start position 0 and negative starts differs (Oracle treats 0 as 1 and negative as counting from the end, MySQL also counts negatives from the end, others return shorter or empty strings); not confirmed this session.",
+   "forms": {
+    "postgres": "substring(s FROM i FOR n), substr(s, i, n) (unverified)",
+    "oracle": "SUBSTR(s, i, n) (0 treated as 1, negative i counts from end) (unverified)",
+    "mysql": "SUBSTRING(s, i, n), SUBSTR, MID (negative i counts from end) (unverified)",
+    "snowflake": "SUBSTR(s, i, n) / SUBSTRING(s, i, n) (unverified)",
+    "tsql": "SUBSTRING(s, i, n) (unverified)",
+    "bigquery": "SUBSTR(s, i, n) (alias SUBSTRING; negative i counts from end) (unverified)",
+    "databricks": "substr(s, i, n), substring(s, i, n), substring(s FROM i FOR n) (unverified)",
+    "trino": "substr(s, i, n), substring(s FROM i FOR n) (unverified)",
+    "sqlite": "substr(s, i, n), alias substring() (unverified)",
+    "duckdb": "substring(s, i, n), substr(s, i, n) (unverified)"
+   },
+   "sources": [
+    {
+     "url": "unverified",
+     "retrieved": "2026-12-15",
+     "verified": false
+    }
+   ]
+  },
+  {
+   "concept": "String length (LENGTH / LEN / CHAR_LENGTH)",
+   "note": "T-SQL LEN ignores trailing spaces (use DATALENGTH for bytes including them), MySQL LENGTH returns bytes not characters (use CHAR_LENGTH), Oracle LENGTH('') is NULL because '' is NULL, and Databricks len does count trailing spaces.",
+   "forms": {
+    "postgres": "length(s) / char_length(s) (characters); octet_length(s) (bytes) (unverified)",
+    "oracle": "LENGTH(s) (characters; LENGTH('') is NULL), LENGTHB(s) (bytes) (unverified)",
+    "mysql": "CHAR_LENGTH(s) (characters); LENGTH(s) is BYTES (unverified)",
+    "snowflake": "LENGTH(s) / LEN(s) (unverified)",
+    "tsql": "LEN(s) (characters, trailing spaces excluded); DATALENGTH(s) (bytes, no trim; differs for Unicode)",
+    "bigquery": "LENGTH(s) / CHAR_LENGTH(s); BYTE_LENGTH(s) (unverified)",
+    "databricks": "len(s) / length(s) / char_length(s) (trailing spaces counted)",
+    "trino": "length(s) (unverified)",
+    "sqlite": "length(s) (characters for text, bytes for blob) (unverified)",
+    "duckdb": "length(s) / len(s), strlen(s) (bytes) (unverified)"
+   },
+   "sources": [
+    {
+     "url": "https://learn.microsoft.com/en-us/sql/t-sql/functions/len-transact-sql?view=sql-server-ver17",
+     "retrieved": "2026-12-15",
+     "verified": true
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/azure/databricks/sql/language-manual/functions/len",
+     "retrieved": "2026-12-15",
+     "verified": true
+    },
+    {
+     "url": "https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/Nulls.html",
+     "retrieved": "2026-12-15",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "concept": "Conditional (IIF / IF / IFF / DECODE / CASE)",
+   "note": "CASE is the only portable form; the shorthand is IIF in T-SQL and SQLite, IFF in Snowflake, IF in MySQL, BigQuery, Trino and DuckDB (Databricks accepts if and iff), PostgreSQL has none, and DECODE matches NULL to NULL unlike CASE x WHEN.",
+   "forms": {
+    "postgres": "CASE WHEN ... THEN ... ELSE ... END only (unverified)",
+    "oracle": "DECODE(x, s1, r1, ..., default) (NULL matches NULL), CASE (unverified)",
+    "mysql": "IF(cond, a, b), CASE (unverified)",
+    "snowflake": "IFF(cond, a, b) (NULL condition treated as false), DECODE(x, s1, r1, ..., default) (NULL matches NULL), CASE",
+    "tsql": "IIF(cond, a, b) (shorthand for CASE; false or unknown gives b), CASE",
+    "bigquery": "IF(cond, a, b), CASE",
+    "databricks": "if(cond, a, b) = iff(cond, a, b), decode(expr, key, value, ..., default), CASE",
+    "trino": "if(cond, a [, b]), CASE (simple and searched)",
+    "sqlite": "iif(cond, a, b) (2-arg form and if() spelling from 3.48.0, more pairs from 3.49.0), CASE",
+    "duckdb": "if(cond, a, b) (ternary, equals CASE), CASE"
+   },
+   "sources": [
+    {
+     "url": "https://docs.snowflake.com/en/sql-reference/functions/iff",
+     "retrieved": "2026-12-15",
+     "verified": true
+    },
+    {
+     "url": "https://docs.snowflake.com/en/sql-reference/functions/decode",
+     "retrieved": "2026-12-15",
+     "verified": true
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/sql/t-sql/functions/logical-functions-iif-transact-sql?view=sql-server-ver17",
+     "retrieved": "2026-12-15",
+     "verified": true
+    },
+    {
+     "url": "https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/conditional_expressions",
+     "retrieved": "2026-12-15",
+     "verified": true
+    },
+    {
+     "url": "https://docs.databricks.com/aws/en/sql/language-manual/functions/if",
+     "retrieved": "2026-12-15",
+     "verified": true
+    },
+    {
+     "url": "https://docs.databricks.com/aws/en/sql/language-manual/functions/iff",
+     "retrieved": "2026-12-15",
+     "verified": true
+    },
+    {
+     "url": "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-functions-builtin",
+     "retrieved": "2026-12-15",
+     "verified": true
+    },
+    {
+     "url": "https://trino.io/docs/current/functions/conditional.html",
+     "retrieved": "2026-12-15",
+     "verified": true
+    },
+    {
+     "url": "https://www.sqlite.org/lang_corefunc.html",
+     "retrieved": "2026-12-15",
+     "verified": true
+    },
+    {
+     "url": "https://duckdb.org/docs/current/sql/functions/utility",
+     "retrieved": "2026-12-15",
+     "verified": true
+    },
+    {
+     "url": "https://duckdb.org/docs/lts/sql/expressions/case",
+     "retrieved": "2026-12-15",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "concept": "Type cast (CAST / :: / CONVERT / TRY_CAST / SAFE_CAST / TRY_CONVERT)",
+   "note": "Only CAST is portable; the error-swallowing variant is TRY_CAST in most engines but SAFE_CAST in BigQuery, Oracle uses DEFAULT ... ON CONVERSION ERROR, PostgreSQL and MySQL have none, and SQLite CAST never errors; not confirmed this session.",
+   "forms": {
+    "postgres": "CAST(x AS int), x::int; no TRY_CAST (unverified)",
+    "oracle": "CAST(x AS NUMBER [DEFAULT NULL ON CONVERSION ERROR]), TO_NUMBER, VALIDATE_CONVERSION (unverified)",
+    "mysql": "CAST(x AS SIGNED), CONVERT(x, type); no TRY_CAST (unverified)",
+    "snowflake": "CAST(x AS t), x::t, TRY_CAST (string input), TRY_TO_NUMBER (unverified)",
+    "tsql": "CAST(x AS t), CONVERT(t, x, style), TRY_CAST, TRY_CONVERT (unverified)",
+    "bigquery": "CAST(x AS t), SAFE_CAST(x AS t) (unverified)",
+    "databricks": "CAST(x AS t), x::t, try_cast(x AS t) (unverified)",
+    "trino": "CAST(x AS t), try_cast(x AS t) (unverified)",
+    "sqlite": "CAST(x AS INTEGER) (best-effort, never errors) (unverified)",
+    "duckdb": "CAST(x AS t), x::t, TRY_CAST(x AS t) (unverified)"
+   },
+   "sources": [
+    {
+     "url": "unverified",
+     "retrieved": "2026-12-15",
+     "verified": false
+    }
+   ]
+  },
+  {
+   "concept": "Date truncation (DATE_TRUNC / TRUNC / DATETRUNC)",
+   "note": "Argument order and unit quoting differ (PostgreSQL date_trunc('month', ts) vs BigQuery DATE_TRUNC(d, MONTH) vs T-SQL DATETRUNC(month, d)), and MySQL and SQLite have no truncation function.",
+   "forms": {
+    "postgres": "date_trunc('month', ts [, time_zone])",
+    "oracle": "TRUNC(d, 'MM') (unverified)",
+    "mysql": "n/a: DATE_FORMAT(d, '%Y-%m-01') or similar (unverified)",
+    "snowflake": "DATE_TRUNC('month', ts), TRUNC(ts, 'MM') (unverified)",
+    "tsql": "DATETRUNC(month, d) (SQL Server 2022+); older: DATEADD(month, DATEDIFF(month, 0, d), 0) (unverified)",
+    "bigquery": "DATE_TRUNC(d, MONTH), TIMESTAMP_TRUNC(ts, MONTH) (unverified)",
+    "databricks": "date_trunc('MONTH', ts), trunc(d, 'MM') (unverified)",
+    "trino": "date_trunc('month', ts) (unverified)",
+    "sqlite": "n/a: date(d, 'start of month') (unverified)",
+    "duckdb": "date_trunc('month', ts) (unverified)"
+   },
+   "sources": [
+    {
+     "url": "https://www.postgresql.org/docs/current/functions-datetime.html",
+     "retrieved": "2026-12-15",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "concept": "Date formatting (TO_CHAR / FORMAT / DATE_FORMAT / FORMAT_DATE / STRFTIME)",
+   "note": "Format pattern languages are incompatible (Oracle-style YYYY-MM-DD, MySQL and strftime %Y-%m-%d, Java or .NET yyyy-MM-dd) and argument order flips between FORMAT_DATE(fmt, d) and strftime(d, fmt) in DuckDB vs strftime(fmt, d) in SQLite; not confirmed this session.",
+   "forms": {
+    "postgres": "to_char(ts, 'YYYY-MM-DD') (unverified)",
+    "oracle": "TO_CHAR(d, 'YYYY-MM-DD') (unverified)",
+    "mysql": "DATE_FORMAT(d, '%Y-%m-%d') (unverified)",
+    "snowflake": "TO_CHAR(d, 'YYYY-MM-DD') / TO_VARCHAR (unverified)",
+    "tsql": "FORMAT(d, 'yyyy-MM-dd') (.NET patterns), CONVERT(varchar(10), d, 23) (unverified)",
+    "bigquery": "FORMAT_DATE('%Y-%m-%d', d), FORMAT_TIMESTAMP (unverified)",
+    "databricks": "date_format(d, 'yyyy-MM-dd') (Java datetime patterns) (unverified)",
+    "trino": "format_datetime(ts, 'yyyy-MM-dd') (Joda), date_format(ts, '%Y-%m-%d') (MySQL style) (unverified)",
+    "sqlite": "strftime('%Y-%m-%d', d) (format first) (unverified)",
+    "duckdb": "strftime(d, '%Y-%m-%d') (value first) (unverified)"
+   },
+   "sources": [
+    {
+     "url": "unverified",
+     "retrieved": "2026-12-15",
+     "verified": false
+    }
+   ]
+  },
+  {
+   "concept": "Regex match (REGEXP_LIKE / ~ / RLIKE / REGEXP_CONTAINS / REGEXP)",
+   "note": "T-SQL had no regex until SQL Server 2025 (REGEXP_LIKE needs compatibility level 170 and ignores collation), SQLite REGEXP needs a user-loaded function, and Snowflake REGEXP_LIKE anchors to the whole string while BigQuery REGEXP_CONTAINS matches substrings.",
+   "forms": {
+    "postgres": "s ~ 'pat' (~* case-insensitive), regexp_like(s, pat) (unverified)",
+    "oracle": "REGEXP_LIKE(s, pat [, 'i']) (unverified)",
+    "mysql": "s REGEXP pat, s RLIKE pat, REGEXP_LIKE(s, pat) (unverified)",
+    "snowflake": "REGEXP_LIKE(s, pat) / RLIKE (whole-string match) (unverified)",
+    "tsql": "REGEXP_LIKE(s, pat [, flags]) (SQL Server 2025, Azure SQL, Fabric; compat level 170+); older versions: LIKE patterns only",
+    "bigquery": "REGEXP_CONTAINS(s, r'pat') (unverified)",
+    "databricks": "s RLIKE pat, s REGEXP pat, regexp_like(s, pat) (unverified)",
+    "trino": "regexp_like(s, pat) (unverified)",
+    "sqlite": "s REGEXP pat only if an application-defined regexp() exists (unverified)",
+    "duckdb": "regexp_matches(s, pat), regexp_full_match(s, pat) (unverified)"
+   },
+   "sources": [
+    {
+     "url": "https://learn.microsoft.com/en-us/sql/t-sql/functions/regexp-like-transact-sql?view=sql-server-ver17",
+     "retrieved": "2026-12-15",
+     "verified": true
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/sql/t-sql/functions/regular-expressions-functions-transact-sql?view=sql-server-ver17",
+     "retrieved": "2026-12-15",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "concept": "Upsert (MERGE / ON CONFLICT / ON DUPLICATE KEY UPDATE / INSERT OR REPLACE)",
+   "note": "REPLACE INTO and INSERT OR REPLACE delete then re-insert (firing delete triggers and resetting unspecified columns) unlike a true update, and ON CONFLICT / ON DUPLICATE KEY need a unique constraint; not confirmed this session.",
+   "forms": {
+    "postgres": "INSERT ... ON CONFLICT (k) DO UPDATE SET ...; MERGE (15+) (unverified)",
+    "oracle": "MERGE INTO t USING s ON (...) WHEN MATCHED ... WHEN NOT MATCHED ... (unverified)",
+    "mysql": "INSERT ... ON DUPLICATE KEY UPDATE ...; REPLACE INTO (unverified)",
+    "snowflake": "MERGE INTO (unverified)",
+    "tsql": "MERGE (use HOLDLOCK for concurrency) (unverified)",
+    "bigquery": "MERGE (unverified)",
+    "databricks": "MERGE INTO (Delta tables) (unverified)",
+    "trino": "MERGE (connector dependent) (unverified)",
+    "sqlite": "INSERT ... ON CONFLICT (k) DO UPDATE (3.24+), INSERT OR REPLACE (unverified)",
+    "duckdb": "INSERT ... ON CONFLICT DO UPDATE, INSERT OR REPLACE (unverified)"
+   },
+   "sources": [
+    {
+     "url": "unverified",
+     "retrieved": "2026-12-15",
+     "verified": false
+    }
+   ]
+  },
+  {
+   "concept": "Auto increment / identity (SERIAL / IDENTITY / AUTO_INCREMENT / AUTOINCREMENT / sequences)",
+   "note": "Identity values are not gap-free anywhere, BigQuery and Trino have no identity columns, and SQLite INTEGER PRIMARY KEY already auto-assigns (AUTOINCREMENT only prevents reuse); not confirmed this session.",
+   "forms": {
+    "postgres": "GENERATED {ALWAYS | BY DEFAULT} AS IDENTITY; legacy SERIAL (unverified)",
+    "oracle": "GENERATED AS IDENTITY (12c+); sequences (unverified)",
+    "mysql": "AUTO_INCREMENT (unverified)",
+    "snowflake": "AUTOINCREMENT or IDENTITY(start, step) [ORDER | NOORDER] (unverified)",
+    "tsql": "IDENTITY(1, 1); CREATE SEQUENCE (unverified)",
+    "bigquery": "n/a: GENERATE_UUID() or ROW_NUMBER() (unverified)",
+    "databricks": "GENERATED {ALWAYS | BY DEFAULT} AS IDENTITY (Delta) (unverified)",
+    "trino": "n/a (connector dependent) (unverified)",
+    "sqlite": "INTEGER PRIMARY KEY (rowid alias), optional AUTOINCREMENT (unverified)",
+    "duckdb": "CREATE SEQUENCE s; col DEFAULT nextval('s') (unverified)"
+   },
+   "sources": [
+    {
+     "url": "unverified",
+     "retrieved": "2026-12-15",
+     "verified": false
+    }
+   ]
+  },
+  {
+   "concept": "Boolean type support",
+   "note": "Oracle gained a SQL BOOLEAN only in 23ai/26ai (docs disagree on which release introduced it, and 23ai notes BOOLEAN columns cannot be indexed), T-SQL still uses BIT, MySQL BOOLEAN is TINYINT(1), and SQLite stores 0/1 integers.",
+   "forms": {
+    "postgres": "BOOLEAN (unverified)",
+    "oracle": "BOOLEAN in SQL from 23ai/26ai (TRUE/FALSE, NULL is UNKNOWN; accepts 'yes'/'no', 1/0); before that NUMBER(1) or CHAR(1)",
+    "mysql": "BOOLEAN = TINYINT(1) alias (unverified)",
+    "snowflake": "BOOLEAN (unverified)",
+    "tsql": "n/a: BIT (0/1/NULL) (unverified)",
+    "bigquery": "BOOL (unverified)",
+    "databricks": "BOOLEAN (unverified)",
+    "trino": "BOOLEAN (unverified)",
+    "sqlite": "n/a: INTEGER 0/1 (TRUE/FALSE keywords alias 1/0) (unverified)",
+    "duckdb": "BOOLEAN (unverified)"
+   },
+   "sources": [
+    {
+     "url": "https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/Data-Types.html",
+     "retrieved": "2026-12-15",
+     "verified": true
+    },
+    {
+     "url": "https://docs.oracle.com/en/learn/db23ai-sql-features/index.html",
+     "retrieved": "2026-12-15",
+     "verified": true
+    },
+    {
+     "url": "https://docs.oracle.com/en/database/oracle/oracle-database/23/adjsn/json-in-oracle-database.html",
+     "retrieved": "2026-12-15",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "concept": "Case-insensitive match (ILIKE vs LIKE with collation)",
+   "note": "LIKE is case-insensitive by default in MySQL and SQL Server (collation driven) and for ASCII in SQLite, but case-sensitive in PostgreSQL, Oracle, Snowflake, BigQuery, Databricks, Trino and DuckDB; ILIKE exists only in some; not confirmed this session.",
+   "forms": {
+    "postgres": "ILIKE; LIKE is case-sensitive (unverified)",
+    "oracle": "UPPER(a) LIKE UPPER(b) or REGEXP_LIKE(a, p, 'i'); no ILIKE (unverified)",
+    "mysql": "LIKE follows collation (default utf8mb4_0900_ai_ci is case-insensitive) (unverified)",
+    "snowflake": "ILIKE; LIKE case-sensitive unless a collation is set (unverified)",
+    "tsql": "LIKE follows collation (common default ..._CI_AS is case-insensitive); COLLATE ..._CS_AS to force (unverified)",
+    "bigquery": "LOWER(a) LIKE LOWER(b) or COLLATE 'und:ci'; no ILIKE (unverified)",
+    "databricks": "ILIKE; LIKE case-sensitive under default collation (unverified)",
+    "trino": "lower(a) LIKE lower(b); no ILIKE (unverified)",
+    "sqlite": "LIKE case-insensitive for ASCII (PRAGMA case_sensitive_like); GLOB case-sensitive (unverified)",
+    "duckdb": "ILIKE; LIKE case-sensitive (unverified)"
+   },
+   "sources": [
+    {
+     "url": "unverified",
+     "retrieved": "2026-12-15",
+     "verified": false
+    }
+   ]
+  },
+  {
+   "concept": "Integer division behaviour",
+   "note": "5 / 2 returns 2 in PostgreSQL, SQL Server, Trino and SQLite (truncation toward zero) but 2.5 in Oracle (unverified), MySQL, Snowflake, BigQuery, Databricks and DuckDB; integer-division operators are DIV (MySQL, Databricks), DIV() (BigQuery), div() (PostgreSQL) and // (DuckDB); the claim that DuckDB switched / to float division in 0.8 was not confirmed.",
+   "forms": {
+    "postgres": "5 / 2 = 2 (truncates toward zero, -5 / 2 = -2); div(9, 4) = 2",
+    "oracle": "5 / 2 = 2.5 (NUMBER arithmetic); TRUNC(5 / 2) for integer (unverified)",
+    "mysql": "5 / 2 = 2.5000 (scale + div_precision_increment, default 4); 5 DIV 2 = 2; x / 0 is NULL",
+    "snowflake": "5 / 2 = 2.5 (fixed-point result, scale grows up to 6 digits, rounded not truncated); x / 0 errors, DIV0 returns 0",
+    "tsql": "5 / 2 = 2 (int / int truncates fractional part)",
+    "bigquery": "5 / 2 = 2.5 (INT64 / INT64 gives FLOAT64); DIV(5, 2) = 2; SAFE_DIVIDE returns NULL on zero",
+    "databricks": "5 / 2 = 2.5 (DOUBLE, or DECIMAL for decimals); 5 div 2 = 2 (BIGINT)",
+    "trino": "5 / 2 = 2 (integer division truncates); cast to DOUBLE for 2.5",
+    "sqlite": "5 / 2 = 2 (integer, truncated toward zero); 1 / 0 is NULL",
+    "duckdb": "5 / 2 = 2.5 (float division); 5 // 2 = 2 (integer division toward zero, alias divide())"
+   },
+   "sources": [
+    {
+     "url": "https://www.postgresql.org/docs/current/functions-math.html",
+     "retrieved": "2026-12-15",
+     "verified": true
+    },
+    {
+     "url": "https://dev.mysql.com/doc/refman/8.0/en/arithmetic-functions.html",
+     "retrieved": "2026-12-15",
+     "verified": true
+    },
+    {
+     "url": "https://docs.snowflake.com/en/sql-reference/operators-arithmetic",
+     "retrieved": "2026-12-15",
+     "verified": true
+    },
+    {
+     "url": "https://docs.snowflake.com/en/sql-reference/functions/div0",
+     "retrieved": "2026-12-15",
+     "verified": true
+    },
+    {
+     "url": "https://docs.snowflake.com/en/migrations/snowconvert-docs/translation-references/redshift/redshift-expressions",
+     "retrieved": "2026-12-15",
+     "verified": true
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/sql/t-sql/language-elements/divide-transact-sql?view=sql-server-ver17",
+     "retrieved": "2026-12-15",
+     "verified": true
+    },
+    {
+     "url": "https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/mathematical_functions",
+     "retrieved": "2026-12-15",
+     "verified": true
+    },
+    {
+     "url": "https://cloud.google.com/bigquery/docs/reference/standard-sql/operators",
+     "retrieved": "2026-12-15",
+     "verified": true
+    },
+    {
+     "url": "https://docs.databricks.com/aws/en/sql/language-manual/functions/slashsign",
+     "retrieved": "2026-12-15",
+     "verified": true
+    },
+    {
+     "url": "https://docs.databricks.com/aws/en/sql/language-manual/functions/div",
+     "retrieved": "2026-12-15",
+     "verified": true
+    },
+    {
+     "url": "https://trino.io/docs/current/functions/math.html",
+     "retrieved": "2026-12-15",
+     "verified": true
+    },
+    {
+     "url": "https://www.sqlite.org/lang_expr.html",
+     "retrieved": "2026-12-15",
+     "verified": true
+    },
+    {
+     "url": "https://duckdb.org/docs/current/sql/functions/numeric",
+     "retrieved": "2026-12-15",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "concept": "Empty string vs NULL",
+   "note": "Oracle stores a zero-length VARCHAR2 as NULL so WHERE col = '' never matches and '' IS NULL is true (Oracle warns this may change), while every other dialect keeps '' as a distinct non-NULL value.",
+   "forms": {
+    "postgres": "'' is a non-NULL empty string (unverified)",
+    "oracle": "'' IS NULL is TRUE (zero-length character value treated as NULL); use IS NULL, not = ''",
+    "mysql": "'' is a non-NULL empty string (unverified)",
+    "snowflake": "'' is a non-NULL empty string (unverified)",
+    "tsql": "'' is a non-NULL empty string (and '' = ' ' is true because trailing spaces are ignored in comparisons) (unverified)",
+    "bigquery": "'' is a non-NULL empty string (unverified)",
+    "databricks": "'' is a non-NULL empty string (unverified)",
+    "trino": "'' is a non-NULL empty string (unverified)",
+    "sqlite": "'' is a non-NULL empty string (unverified)",
+    "duckdb": "'' is a non-NULL empty string (unverified)"
+   },
+   "sources": [
+    {
+     "url": "https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/Nulls.html",
+     "retrieved": "2026-12-15",
+     "verified": true
+    },
+    {
+     "url": "https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/Nulls.html",
+     "retrieved": "2026-12-15",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "concept": "Top-N per group (QUALIFY)",
+   "note": "QUALIFY filters on window functions without a subquery in Snowflake, BigQuery, Databricks, DuckDB and Oracle 26ai (Snowflake, BigQuery and Teradata support not re-confirmed this session), but PostgreSQL, MySQL, SQL Server, SQLite and Trino need a subquery or CTE around ROW_NUMBER().",
+   "forms": {
+    "postgres": "n/a: SELECT * FROM (SELECT ..., row_number() OVER (...) rn FROM t) s WHERE rn = 1 (unverified)",
+    "oracle": "QUALIFY row_number() OVER (PARTITION BY g ORDER BY x) = 1 (26ai; placed after WINDOW, before ORDER BY and FETCH FIRST; 23ai not confirmed)",
+    "mysql": "n/a: subquery or CTE with ROW_NUMBER() (8.0+) (unverified)",
+    "snowflake": "QUALIFY row_number() OVER (...) = 1 (unverified)",
+    "tsql": "n/a: subquery or CTE with ROW_NUMBER() (unverified)",
+    "bigquery": "QUALIFY row_number() OVER (...) = 1 (unverified)",
+    "databricks": "QUALIFY rank = 1 or QUALIFY rank() OVER (...) = 1 (reference says DBR 10.4 LTS+, 2026 release notes call it new)",
+    "trino": "n/a: QUALIFY not in SELECT synopsis; use subquery or CTE",
+    "sqlite": "n/a: subquery or CTE with row_number() (unverified)",
+    "duckdb": "QUALIFY row_number() OVER (...) = 1 (after WINDOW, before ORDER BY)"
+   },
+   "sources": [
+    {
+     "url": "https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/SELECT.html",
+     "retrieved": "2026-12-15",
+     "verified": true
+    },
+    {
+     "url": "https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/Analytic-Functions.html",
+     "retrieved": "2026-12-15",
+     "verified": true
+    },
+    {
+     "url": "https://docs.oracle.com/en/database/oracle/oracle-database/26/nfcoa/oracle-ai-database-26ai-new-features-guide.pdf",
+     "retrieved": "2026-12-15",
+     "verified": true
+    },
+    {
+     "url": "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-qry-select-qualify",
+     "retrieved": "2026-12-15",
+     "verified": true
+    },
+    {
+     "url": "https://duckdb.org/docs/2.0/sql/query_syntax/qualify",
+     "retrieved": "2026-12-15",
+     "verified": true
+    },
+    {
+     "url": "https://trino.io/docs/current/sql/select.html",
+     "retrieved": "2026-12-15",
+     "verified": true
+    },
+    {
+     "url": "https://trino.io/docs/current/functions/window.html",
+     "retrieved": "2026-12-15",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "concept": "Generate series (generate_series / GENERATE_ARRAY / sequence / CONNECT BY LEVEL)",
+   "note": "Range endpoints differ (DuckDB range() excludes the stop value while generate_series includes it), T-SQL GENERATE_SERIES needs SQL Server 2022, and Snowflake SEQ4() in GENERATOR can have gaps; not confirmed this session.",
+   "forms": {
+    "postgres": "generate_series(1, 10), generate_series(ts1, ts2, interval '1 day') (unverified)",
+    "oracle": "SELECT LEVEL FROM dual CONNECT BY LEVEL <= 10 (unverified)",
+    "mysql": "WITH RECURSIVE cte AS (...) (8.0+) (unverified)",
+    "snowflake": "TABLE(GENERATOR(ROWCOUNT => 10)) with ROW_NUMBER() or SEQ4() (unverified)",
+    "tsql": "GENERATE_SERIES(1, 10) (SQL Server 2022+); recursive CTE (unverified)",
+    "bigquery": "UNNEST(GENERATE_ARRAY(1, 10)), GENERATE_DATE_ARRAY (unverified)",
+    "databricks": "explode(sequence(1, 10)), range(1, 11) (unverified)",
+    "trino": "UNNEST(sequence(1, 10)) (unverified)",
+    "sqlite": "WITH RECURSIVE; generate_series() only if the series extension is loaded (unverified)",
+    "duckdb": "generate_series(1, 10) (inclusive), range(1, 10) (exclusive) (unverified)"
+   },
+   "sources": [
+    {
+     "url": "unverified",
+     "retrieved": "2026-12-15",
+     "verified": false
+    }
+   ]
+  },
+  {
+   "concept": "Split string (SPLIT_PART / STRING_SPLIT / SPLIT / REGEXP_SUBSTR)",
+   "note": "T-SQL STRING_SPLIT returns rows not a scalar (ordinal output needs SQL Server 2022 enable_ordinal), BigQuery SPLIT returns an array indexed from 0 with OFFSET, and Oracle and MySQL lack SPLIT_PART; not confirmed this session.",
+   "forms": {
+    "postgres": "split_part(s, ',', n), string_to_array(s, ','), regexp_split_to_table (unverified)",
+    "oracle": "REGEXP_SUBSTR(s, '[^,]+', 1, n) (unverified)",
+    "mysql": "SUBSTRING_INDEX(SUBSTRING_INDEX(s, ',', n), ',', -1) (unverified)",
+    "snowflake": "SPLIT_PART(s, ',', n), SPLIT(s, ',') (array), SPLIT_TO_TABLE (unverified)",
+    "tsql": "STRING_SPLIT(s, ',' [, enable_ordinal]) (table-valued) (unverified)",
+    "bigquery": "SPLIT(s, ',')[SAFE_OFFSET(n - 1)] (unverified)",
+    "databricks": "split_part(s, ',', n), split(s, regex) (array, regex delimiter) (unverified)",
+    "trino": "split_part(s, ',', n), split(s, ',') (unverified)",
+    "sqlite": "n/a: recursive CTE with instr() and substr() (unverified)",
+    "duckdb": "split_part(s, ',', n), string_split(s, ',') (unverified)"
+   },
+   "sources": [
+    {
+     "url": "unverified",
+     "retrieved": "2026-12-15",
+     "verified": false
+    }
+   ]
+  },
+  {
+   "concept": "Rounding (ROUND half behaviour, ROUND on dates)",
+   "note": "Exact numerics generally round half away from zero but floating types may round half to even (PostgreSQL double, MySQL approximate values), Databricks offers bround for banker's rounding, and Oracle ROUND and TRUNC also accept DATE values with a format model; only Snowflake's half-away-from-zero rounding of division results was confirmed.",
+   "forms": {
+    "postgres": "round(numeric, n) half away from zero; round(double) platform dependent (typically half even) (unverified)",
+    "oracle": "ROUND(number, n) half away from zero; ROUND(d, 'MM') and TRUNC(d, 'MM') on dates (unverified)",
+    "mysql": "ROUND(exact, n) half away from zero; approximate values use C library rounding (unverified)",
+    "snowflake": "ROUND(x, n [, 'HALF_AWAY_FROM_ZERO' | 'HALF_TO_EVEN']) (unverified)",
+    "tsql": "ROUND(x, n [, truncate_flag]) half away from zero (unverified)",
+    "bigquery": "ROUND(x [, n [, 'ROUND_HALF_EVEN']]) default half away from zero (unverified)",
+    "databricks": "round(x, n) HALF_UP; bround(x, n) HALF_EVEN (unverified)",
+    "trino": "round(x, n) half away from zero (unverified)",
+    "sqlite": "round(x, n) (REAL arithmetic) (unverified)",
+    "duckdb": "round(x, n) half away from zero; round_even(x, n) (unverified)"
+   },
+   "sources": [
+    {
+     "url": "https://docs.snowflake.com/en/release-notes/bcr-bundles/2023_08/bcr-1400",
+     "retrieved": "2026-12-15",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "concept": "Default sort order of NULLs (NULLS FIRST / LAST)",
+   "note": "NULLs sort as largest in PostgreSQL, Oracle and Snowflake (last on ASC, first on DESC), as smallest in MySQL, SQL Server, SQLite, BigQuery and Databricks (first on ASC, last on DESC), and last in both directions in Trino and DuckDB, so ORDER BY x DESC LIMIT n can return NULLs first only in some engines.",
+   "forms": {
+    "postgres": "ASC NULLS LAST, DESC NULLS FIRST (NULL sorts as larger than any value)",
+    "oracle": "ASC NULLS LAST, DESC NULLS FIRST (NULL considered larger than any value)",
+    "mysql": "ASC NULLs first, DESC NULLs last (NULL treated as lowest)",
+    "snowflake": "ASC NULLS LAST, DESC NULLS FIRST (DEFAULT_NULL_ORDERING = LAST; explicit clause overrides)",
+    "tsql": "ASC NULLs first, DESC NULLs last (NULL treated as lowest possible value)",
+    "bigquery": "ASC NULLS FIRST, DESC NULLS LAST",
+    "databricks": "ASC NULLS FIRST, DESC NULLS LAST",
+    "trino": "NULLS LAST regardless of direction",
+    "sqlite": "ASC NULLs first, DESC NULLs last (NULL smaller than any value); NULLS FIRST/LAST accepted",
+    "duckdb": "NULLS LAST regardless of direction (default_null_order = NULLS_LAST since 0.8.0)"
+   },
+   "sources": [
+    {
+     "url": "https://www.postgresql.org/docs/current/queries-order.html",
+     "retrieved": "2026-12-15",
+     "verified": true
+    },
+    {
+     "url": "https://www.postgresql.org/docs/current/sql-select.html",
+     "retrieved": "2026-12-15",
+     "verified": true
+    },
+    {
+     "url": "https://docs.oracle.com/en/database/oracle/oracle-database/19/dwhsg/sql-analysis-reporting-data-warehouses.html",
+     "retrieved": "2026-12-15",
+     "verified": true
+    },
+    {
+     "url": "https://dev.mysql.com/doc/refman/8.0/en/working-with-null.html",
+     "retrieved": "2026-12-15",
+     "verified": true
+    },
+    {
+     "url": "https://docs.snowflake.com/en/sql-reference/constructs/order-by",
+     "retrieved": "2026-12-15",
+     "verified": true
+    },
+    {
+     "url": "https://docs.snowflake.com/en/sql-reference/parameters",
+     "retrieved": "2026-12-15",
+     "verified": true
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/sql/t-sql/queries/select-order-by-clause-transact-sql?view=sql-server-ver17",
+     "retrieved": "2026-12-15",
+     "verified": true
+    },
+    {
+     "url": "https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/query-syntax",
+     "retrieved": "2026-12-15",
+     "verified": true
+    },
+    {
+     "url": "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-qry-select-orderby",
+     "retrieved": "2026-12-15",
+     "verified": true
+    },
+    {
+     "url": "https://docs.databricks.com/aws/en/sql/language-manual/functions/listagg",
+     "retrieved": "2026-12-15",
+     "verified": true
+    },
+    {
+     "url": "https://trino.io/docs/current/sql/select.html",
+     "retrieved": "2026-12-15",
+     "verified": true
+    },
+    {
+     "url": "https://www.sqlite.org/lang_select.html",
+     "retrieved": "2026-12-15",
+     "verified": true
+    },
+    {
+     "url": "https://duckdb.org/docs/2.0/sql/query_syntax/orderby",
+     "retrieved": "2026-12-15",
+     "verified": true
+    },
+    {
+     "url": "https://duckdb.org/docs/2.0/configuration/pragmas",
+     "retrieved": "2026-12-15",
+     "verified": true
+    },
+    {
+     "url": "https://duckdb.org/2023/05/17/announcing-duckdb-080",
+     "retrieved": "2026-12-15",
+     "verified": true
+    }
+   ]
+  }
+ ],
+ "method": "Vendor documentation was checked through web search extracts restricted to vendor domains because direct page fetches were blocked by the build environment network policy. Items marked unverified were not confirmed."
+}
