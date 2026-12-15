@@ -1,5 +1,5 @@
 /* =====================================================================
-   Inside SQL UI
+   InsideSQL UI
    ---------------------------------------------------------------------
    Responsibilities: dialect picker, input handling, running the engine
    in a Web Worker (Blob URL, main thread fallback), the optional lazy
@@ -194,7 +194,7 @@
     renderAll();
     var t2 = performance.now();
     state.lastRunMs = Math.round(t2 - state.t0);
-    console.info('[Inside SQL] ' + fmt(res.a.lines) + ' + ' + fmt(res.b.lines) + ' lines, dialect ' + res.dialect + ', ' + where +
+    console.info('[InsideSQL] ' + fmt(res.a.lines) + ' + ' + fmt(res.b.lines) + ' lines, dialect ' + res.dialect + ', ' + where +
       ': engine ' + res.timings.totalMs + ' ms ' + JSON.stringify(res.timings) + ', end to end ' + state.lastRunMs + ' ms (render ' + Math.round(t2 - t1) + ' ms)');
     if (state.benchmark) { state.benchmark = false; reportBenchmark(res, state.lastRunMs); }
     // Optional AST cross check, lazily loaded. Never blocks the token result.
@@ -206,7 +206,7 @@
         if (P) {
           var ta = performance.now();
           try { E.applyAst(res, new P(), { budgetMs: 1500 }); } catch (e) { res.ast = { ran: false, reason: 'Parser error: ' + e.message }; }
-          console.info('[Inside SQL] AST cross check ' + Math.round(performance.now() - ta) + ' ms', res.ast && res.ast.stats);
+          console.info('[InsideSQL] AST cross check ' + Math.round(performance.now() - ta) + ' ms', res.ast && res.ast.stats);
         } else {
           res.ast = { ran: false, reason: 'Parser unavailable (' + parserState.status + '); token analysis applies.' };
         }
@@ -732,7 +732,7 @@
   /* ------------------------------------------------------------------ */
   /* Exports: built locally, saved with a Blob download                  */
   /* ------------------------------------------------------------------ */
-  function exportMeta() { return { generated: new Date().toISOString(), tool: 'Inside SQL' }; }
+  function exportMeta() { return { generated: new Date().toISOString(), tool: 'InsideSQL' }; }
   function download(name, mime, text) {
     var url = URL.createObjectURL(new Blob([text], { type: mime + ';charset=utf-8' }));
     var a = document.createElement('a');
@@ -743,7 +743,7 @@
   function doExport(kind) {
     if (!state.res) { $('exportMsg').textContent = 'Run a comparison first.'; return; }
     var stamp = new Date().toISOString().slice(0, 10);
-    var base = 'inside-sql-' + state.res.dialect + '-' + stamp;
+    var base = 'insidesql-' + state.res.dialect + '-' + stamp;
     if (kind === 'md') download(base + '.md', 'text/markdown', E.toMarkdown(state.res, exportMeta()));
     if (kind === 'html') download(base + '.html', 'text/html', E.toHTML(state.res, exportMeta()));
     if (kind === 'json') download(base + '.json', 'application/json', E.toJSON(state.res, exportMeta()));
@@ -811,7 +811,7 @@
   }
   function reportBenchmark(res, ms) {
     var msg = 'Benchmark: ' + fmt(res.a.lines) + ' + ' + fmt(res.b.lines) + ' lines, ' + fmt(res.a.statements + res.b.statements) + ' statements, ' + fmt(res.items.length) + ' findings. Engine ' + res.timings.totalMs + ' ms, end to end ' + ms + ' ms.';
-    console.info('[Inside SQL] ' + msg);
+    console.info('[InsideSQL] ' + msg);
     announce(msg);
     window.__insideSqlBenchmark = { lines: res.a.lines, engineMs: res.timings.totalMs, endToEndMs: ms, timings: res.timings, where: state.runWhere };
   }

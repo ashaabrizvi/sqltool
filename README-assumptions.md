@@ -1,4 +1,4 @@
-# Inside SQL: assumptions, verification and tests (2026-12-15)
+# InsideSQL: assumptions, verification and tests (2026-12-15)
 - **Assumptions:** the dialect picker keeps the requested families, including DuckDB under SQLite and TimescaleDB under PostgreSQL, even though research flags both groupings (each has a note in the UI). Member dialects use their base family's lexer unless a difference was documented.
 - **Assumptions:** nested comments are on for DuckDB and CockroachDB as the brief lists them (unverified). Default settings are MySQL `lower_case_table_names=0`, T-SQL CI collation and BigQuery case-sensitive table names; all three can be changed in Settings.
 - **Assumptions:** equivalence is claimed only through cosmetic rules. GROUP BY reorders in MySQL, and anything whose purity cannot be proven, are reported as "likely cosmetic" or "Needs review". The AST cross-check is on by default: it downloads the library only, never SQL. Ticking "Remember my SQL" stores a flag and the SQL.
@@ -9,7 +9,7 @@
   - many function forms
   - any market size for SQL diff tools (none exists)
 - **Parser:** node-sql-parser 5.4.0 (Apache-2.0) was checked from the npm tarball and its SRI hashes computed. cdn.jsdelivr.net was unreachable here, so the browser tests serve the CDN URL from the identical npm copy.
-- **Run:** open `inside-sql.html` in a browser (no server needed). Rebuild after editing `src/` with `node build.js`.
+- **Run:** open `insidesql.html` in a browser (no server needed). Rebuild after editing `src/` with `node build.js`.
 - **Engine tests:** `node tests/run.js` gives 404 passed and 0 failed. These iterate the rules table and include the 5,000 line test and the parser-unavailable fallback test. Without `npm install --no-save node-sql-parser@5.4.0`, 3 real-parser cases are skipped.
 - **Browser tests:** `node tests/browser.js` (Playwright plus Chromium) passes 32 checks: screenshots, console errors, network requests, exports, themes, CDN fallback, mobile layout and benchmark.
 - **Timings:** 5,000 + 5,000 lines in headless Chromium took 254 ms engine time in the Web Worker and 307 ms end to end. The optional AST cross-check (833 statements) added 360 ms. In Node the same test took 188 ms.

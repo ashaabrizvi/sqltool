@@ -29,7 +29,7 @@ jobs:
       - name: Built HTML is up to date with src/
         run: |
           node build.js
-          git diff --exit-code -- inside-sql.html || { echo "::error::inside-sql.html is stale. Run 'node build.js' and commit the result."; exit 1; }
+          git diff --exit-code -- insidesql.html index.html || { echo "::error::insidesql.html or index.html is stale. Run 'node build.js' and commit the result."; exit 1; }
 
       - name: Engine tests
         run: node tests/run.js
@@ -44,10 +44,10 @@ jobs:
 
       - name: No network APIs in the page
         run: |
-          if grep -nE '\bfetch\(|XMLHttpRequest|sendBeacon|WebSocket|EventSource' inside-sql.html ; then
-            echo "::error::Network API found in inside-sql.html"; exit 1
+          if grep -nE '\bfetch\(|XMLHttpRequest|sendBeacon|WebSocket|EventSource' insidesql.html ; then
+            echo "::error::Network API found in insidesql.html"; exit 1
           fi
-          grep -q "connect-src 'none'" inside-sql.html
+          grep -q "connect-src 'none'" insidesql.html
 
       - name: Install Chromium
         run: npx playwright install --with-deps chromium

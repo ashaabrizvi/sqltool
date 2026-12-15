@@ -1,7 +1,7 @@
 /*
  * Browser verification with Playwright (Chromium).
  *   node tests/browser.js [outDir]
- * - loads inside-sql.html from disk
+ * - loads insidesql.html from disk
  * - serves the node-sql-parser CDN URL from a local npm copy when
  *   SQLC_PARSER_DIR points at node-sql-parser/umd (otherwise the CDN is
  *   blocked, which exercises the fallback path)
@@ -18,7 +18,7 @@ var root = path.join(__dirname, '..');
 var outDir = process.argv[2] || path.join(root, 'tests', 'output');
 fs.mkdirSync(outDir, { recursive: true });
 var parserDir = process.env.SQLC_PARSER_DIR || path.join(__dirname, '..', 'node_modules', 'node-sql-parser', 'umd');
-var url = 'file://' + path.join(root, 'inside-sql.html');
+var url = 'file://' + path.join(root, 'insidesql.html');
 
 var results = [], failures = 0;
 function check(name, ok, detail) {

@@ -1,7 +1,7 @@
 /* ENGINE:BEGIN */
 /*
  * ============================================================================
- * Inside SQL engine (pure JavaScript, no DOM, runs in a Web Worker or Node)
+ * InsideSQL engine (pure JavaScript, no DOM, runs in a Web Worker or Node)
  * ============================================================================
  * Design, written before the implementation:
  *
@@ -2827,12 +2827,12 @@
     meta = meta || {};
     var s = res.summary, L = [];
     var esc = function (x) { return String(x || '').replace(/\|/g, '\\|').replace(/\n/g, ' '); };
-    L.push('# Inside SQL report');
+    L.push('# InsideSQL report');
     L.push('');
     L.push('- Generated: ' + (meta.generated || '') + ' (in the browser; SQL never left the device)');
     L.push('- Dialect: ' + res.dialectName + ' (' + res.familyName + ' family)');
     L.push('- Dialect notes dated: ' + res.notesDate);
-    L.push('- Engine: Inside SQL ' + res.version + (res.ast && res.ast.ran ? ', AST cross check with ' + res.ast.parser + ' (' + res.ast.grammar + ')' : ', token analysis only'));
+    L.push('- Engine: InsideSQL ' + res.version + (res.ast && res.ast.ran ? ', AST cross check with ' + res.ast.parser + ' (' + res.ast.grammar + ')' : ', token analysis only'));
     depthLines(res).forEach(function (x) { L.push('- Depth: ' + x); });
     L.push('');
     L.push('## Verdict: ' + s.verdict);
@@ -2863,7 +2863,7 @@
     return L.join('\n');
   }
   function toJSON(res, meta) {
-    var o = { tool: 'Inside SQL', version: res.version, generated: (meta || {}).generated, dialect: res.dialect, dialectName: res.dialectName, family: res.familyName,
+    var o = { tool: 'InsideSQL', version: res.version, generated: (meta || {}).generated, dialect: res.dialect, dialectName: res.dialectName, family: res.familyName,
       dialectNotesDate: res.notesDate, settings: res.settings, depth: { capabilities: res.capabilities, astRan: res.astRan, ast: res.ast || null, perGroup: res.summary.depth },
       summary: res.summary, items: res.items.map(function (it) {
         return { id: it.id, rule: it.rule, object: it.object, original: it.a, modified: it.b, category: it.category, risk: it.risk, likelyCosmetic: it.likely,
@@ -2883,10 +2883,10 @@
     var outl = res.pairs.filter(function (p) { return p.outline && p.outline.length; }).map(function (p) {
       return '<h3>' + h(p.label) + '</h3><ul class="ol">' + p.outline.map(function (o) { return '<li style="margin-left:' + (o.depth * 18) + 'px"><b>' + h(o.type) + '</b> [' + h(o.status) + '] ' + h(o.label) + '</li>'; }).join('') + '</ul>';
     }).join('');
-    return '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Inside SQL report</title><meta name="viewport" content="width=device-width,initial-scale=1">' +
+    return '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>InsideSQL report</title><meta name="viewport" content="width=device-width,initial-scale=1">' +
       '<style>body{font:14px/1.5 system-ui,sans-serif;margin:2rem;color:#14171f;background:#fff}h1{font-size:1.4rem}table{border-collapse:collapse;width:100%}td,th{border:1px solid #c8ccd6;padding:4px 6px;text-align:left;vertical-align:top}' +
       'th{background:#eef0f5}.c-cosmetic{color:#5b6170}.r-high td:nth-child(5){color:#a1001f;font-weight:700}.badge{display:inline-block;border:1px solid #888;border-radius:4px;padding:0 6px;margin-right:4px;font-size:12px}code{font-size:12px}</style></head><body>' +
-      '<h1>Inside SQL report</h1><p>Generated ' + h(meta.generated) + ' in the browser. SQL never left the device.</p>' +
+      '<h1>InsideSQL report</h1><p>Generated ' + h(meta.generated) + ' in the browser. SQL never left the device.</p>' +
       '<p><span class="badge">Dialect: ' + h(res.dialectName) + ' (' + h(res.familyName) + ')</span><span class="badge">Dialect notes dated ' + h(res.notesDate) + '</span></p>' +
       '<ul>' + depthLines(res).map(function (x) { return '<li>' + h(x) + '</li>'; }).join('') + '</ul>' +
       '<h2>Verdict: ' + h(s.verdict) + '</h2><ul>' + s.reasons.map(function (x) { return '<li>' + h(x) + '</li>'; }).join('') + '<li>Highest risk: ' + h(s.highestRisk) + '</li></ul>' +
