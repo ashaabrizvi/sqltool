@@ -2,7 +2,7 @@
 
 InsideSQL is a dialect-aware SQL comparison tool that runs entirely in the browser. It separates cosmetic changes (case, whitespace, comments, provable reorders) from logic changes. SQL never leaves the device.
 
-- **Use it online:** https://ashaabrizvi.github.io/sqltool/ (GitHub Pages, latest `main`).
+- **Use it online:** https://ashaabrizvi.com/sqltool/ (GitHub Pages on the custom domain, latest `main`).
 - **Use it offline:** download `insidesql.html` and open it in a browser.
 
 ## Files
