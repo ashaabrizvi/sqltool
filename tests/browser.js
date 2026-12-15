@@ -17,7 +17,7 @@ var chromium = require('playwright').chromium;
 var root = path.join(__dirname, '..');
 var outDir = process.argv[2] || path.join(root, 'tests', 'output');
 fs.mkdirSync(outDir, { recursive: true });
-var parserDir = process.env.SQLC_PARSER_DIR || '';
+var parserDir = process.env.SQLC_PARSER_DIR || path.join(__dirname, '..', 'node_modules', 'node-sql-parser', 'umd');
 var url = 'file://' + path.join(root, 'sql-compare.html');
 
 var results = [], failures = 0;
@@ -61,7 +61,7 @@ async function waitAst(page) {
     var v = await verdict(page);
     check('initial sample renders a verdict', v === 'Formatting only', v);
     var ast = await waitAst(page);
-    check('AST cross check ran with the routed CDN parser', !parserDir || ast.ran === true, JSON.stringify(ast));
+    check('AST cross check ran with the routed CDN parser', !fs.existsSync(parserDir) || ast.ran === true, JSON.stringify(ast));
     var header = await page.textContent('header');
     var footer = await page.textContent('footer');
     check('header states SQL never leaves the device', /SQL never leaves the device/.test(header));

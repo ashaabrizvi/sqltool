@@ -419,7 +419,8 @@ t('AST disagreement escalates a cosmetic result', function () {
   E.applyAst(r, { astify: function () { return { type: 'select', n: n++ }; } });
   assert(r.summary.verdict === 'Needs review', show(r));
 });
-var parserPath = process.env.SQLC_PARSER || '/tmp/claude-0/s/330462433347/scratchpad/nsp/pkg/package/umd/postgresql.umd.js';
+// Real parser: SQLC_PARSER, or a local `npm install node-sql-parser@5.4.0` (no package.json needed).
+var parserPath = process.env.SQLC_PARSER || path.join(__dirname, '..', 'node_modules', 'node-sql-parser', 'umd', 'postgresql.umd.js');
 if (fs.existsSync(parserPath)) {
   var P = require(parserPath);
   t('Real node-sql-parser: cosmetic change confirmed with AST badge', function () {
@@ -487,6 +488,6 @@ t('Performance: 5,000 lines per side', function () {
 console.log('\nSQL Compare tests (engine from ' + from + ')');
 console.log('  passed:  ' + pass);
 console.log('  failed:  ' + fail);
-if (skipped) console.log('  skipped: ' + skipped + ' (real parser bundle not found; set SQLC_PARSER to a node-sql-parser umd/postgresql.umd.js)');
+if (skipped) console.log('  skipped: ' + skipped + ' (real parser bundle not found; run `npm install --no-save node-sql-parser@5.4.0` or set SQLC_PARSER to its umd/postgresql.umd.js)');
 if (failures.length) { console.log('\nFailures:'); failures.forEach(function (f) { console.log('  x ' + f); }); }
 process.exit(fail ? 1 : 0);

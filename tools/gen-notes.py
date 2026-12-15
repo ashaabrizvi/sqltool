@@ -10,7 +10,7 @@ IDS = {'PostgreSQL (base)': 'postgres', 'Amazon Redshift': 'redshift', 'Greenplu
        'BigQuery (GoogleSQL)': 'bigquery', 'Databricks SQL (base)': 'databricks', 'Spark SQL': 'sparksql', 'Hive (HiveQL)': 'hive',
        'Trino (base)': 'trino', 'Presto': 'presto', 'Amazon Athena (engine v3)': 'athena', 'SQLite': 'sqlite', 'DuckDB': 'duckdb'}
 def clean(t):
-    return t.replace('—', ', ').replace('–', '-').replace('**', '').strip()
+    return t.replace('\u2014', ', ').replace('\u2013', '-').replace('**', '').strip()
 members = {}
 part = open(md, encoding='utf-8').read().split('## Part A')[1].split('### Corrections')[0]
 for line in part.splitlines():

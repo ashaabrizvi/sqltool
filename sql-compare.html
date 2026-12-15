@@ -987,7 +987,7 @@ dialog table td { padding: 3px 10px 3px 0; }
       nameAt = p + 1;
     } else if (f === 'CREATE' || (f === 'ALTER' && /^(PROCEDURE|PROC|FUNCTION|TRIGGER|VIEW|PACKAGE)$/.test(w[1] || ''))) {
       var i = 1;
-      while (i < w.length && CREATE_MODIFIERS[w[i]] && !(w[i] === 'SET' && false)) {
+      while (i < w.length && CREATE_MODIFIERS[w[i]]) {
         if ((w[i] === 'DEFINER' || w[i] === 'ALGORITHM') && w[i + 1] === '=') { i += 3; while (i < w.length && (w[i] === '@' || sig[i].t === 'qid' || sig[i].t === 'str' || sig[i].t === 'var') && !/^(VIEW|PROCEDURE|FUNCTION|TRIGGER)$/.test(w[i])) i++; continue; }
         i++;
       }
@@ -1185,7 +1185,7 @@ dialog table td { padding: 3px 10px 3px 0; }
         var top = frames.length === 1;
         if (!bodyStarted) {
           if (t.t === 'dopen') { bodyStarted = true; reg = 'body'; }
-          else if (top && (U === 'AS' || U === 'IS') && prevU !== 'EXECUTE' && !(U === 'AS' && st.kind === 'trigger' && false)) {
+          else if (top && (U === 'AS' || U === 'IS') && prevU !== 'EXECUTE') {
             bodyStarted = true;
             reg = d.family === 'oracle' ? 'declare' : 'body';
           } else if (top && U === 'BEGIN') { bodyStarted = true; reg = 'body'; }
@@ -1340,7 +1340,7 @@ dialog table td { padding: 3px 10px 3px 0; }
       var a = arr[i];
       if (a.k === 'P:(' && m[i] > i) { i = m[i]; continue; }
       if (a.k === 'P:,') info.comma = true;
-      else if (a.k === 'K:OR' || a.k === 'O:||' && false) info.or = true;
+      else if (a.k === 'K:OR') info.or = true;
       else if (a.k === 'K:BETWEEN') between++;
       else if (a.k === 'K:AND') { if (between > 0) between--; else info.and = true; }
     }
@@ -1367,7 +1367,7 @@ dialog table td { padding: 3px 10px 3px 0; }
         var ok = false;
         // A: parenthesised atom in an expression position
         if (isAtomRange(arr, i + 1, j) && pv && (ctypeOf(pv.k) === 'O' && pv.k !== 'O:::' || (ctypeOf(pv.k) === 'K' && ATOM_PREV_K[pv.w]) ||
-            (pv.k === 'P:,' && arr[i].fn && arr[i].fn !== 'I' && arr[i].fn !== 'VALUES' && arr[i].fn !== 'IN' && ctypeOf('F:') === 'F' && !KEYWORDS[arr[i].fn])) &&
+            (pv.k === 'P:,' && arr[i].fn && arr[i].fn !== 'I' && arr[i].fn !== 'VALUES' && arr[i].fn !== 'IN' && !KEYWORDS[arr[i].fn])) &&
             !(nx && (nx.k === 'P:(' || nx.k === 'P:.' || nx.k === 'P:['))) ok = true;
         // B: double parentheses ((x)) where x is not a row (no top level comma)
         if (!ok && arr[i + 1].k === 'P:(' && m[i + 1] === j - 1) {
@@ -2011,7 +2011,6 @@ dialog table td { padding: 3px 10px 3px 0; }
         if (nx === 'K:CATCH') { closeTo(['CATCH'], i); i++; continue; }
         if (nx === 'K:CASE') { closeTo(['CASE'], i); i++; continue; }
         closeTo(['BEGIN', 'CASE', 'EXCEPTION'], i);
-        if (top().type === 'BEGIN' && stack.length > 1 && false) stack.pop();
         continue;
       }
       if (k === 'K:CASE') { push('CASE', i); continue; }
@@ -4198,6 +4197,12 @@ var SAMPLES = {
       return '<a href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + esc(url.replace(/^https?:\/\//, '').slice(0, 70)) + '</a>' + (s.verified === false ? ' <span class="unverified">unverified</span>' : '');
     }).join('<br>');
   }
+  // Lexical facts the research could not confirm for a member (research-dialects, retrieved 2026-12-15).
+  // The engine still applies the base-family behaviour; the notes panel labels these "unverified".
+  var PG_MEMBERS = ['redshift', 'greenplum', 'cockroachdb', 'yugabyte', 'timescaledb', 'aurora_pg'];
+  var UNVERIFIED = { nested: PG_MEMBERS.concat(['snowflake', 'duckdb', 'trino', 'presto', 'athena']), dollar: PG_MEMBERS,
+    backslash: ['oracle', 'tsql', 'synapse', 'azuresql', 'sqlite', 'trino', 'presto', 'athena'], fold: ['sqlite', 'cockroachdb', 'trino', 'presto', 'athena'] };
+  function unv(feature, id) { return UNVERIFIED[feature].indexOf(id) >= 0 ? ' (unverified)' : ''; }
   var FORM_KEYS = ['postgres', 'oracle', 'mysql', 'snowflake', 'tsql', 'bigquery', 'databricks', 'trino', 'sqlite', 'duckdb'];
   var FORM_LABEL = { postgres: 'PostgreSQL', oracle: 'Oracle', mysql: 'MySQL', snowflake: 'Snowflake', tsql: 'T-SQL', bigquery: 'BigQuery', databricks: 'Databricks', trino: 'Trino', sqlite: 'SQLite', duckdb: 'DuckDB' };
   function formKey(id) { var d = E.DIALECTS[id]; return id === 'duckdb' ? 'duckdb' : d.family; }
@@ -4214,17 +4219,18 @@ var SAMPLES = {
     if (!d.isBase && base) html += '<div class="note-box"><p><strong>Base dialect ' + esc(E.DIALECTS[d.family].name) + ':</strong> ' + esc(base.text) + '</p><p class="srcs">Retrieved ' + esc(base.retrieved) + ': ' + srcLinks(base.urls.map(function (u) { return { url: u }; })) + '</p></div>';
     var L = d.lex;
     var feats = [
-      ['Identifier case rule applied', E.caseRuleText(d, settings())],
-      ['Nested block comments', L.nested ? 'Yes (a /* inside a comment opens an inner comment)' : 'No'],
+      ['Identifier case rule applied', E.caseRuleText(d, settings()) + unv('fold', d.id)],
+      ['Nested block comments', (L.nested ? 'Yes (a /* inside a comment opens an inner comment)' : 'No') + unv('nested', d.id)],
       ['Double quotes', L.dq === 'ident' ? 'Quoted identifier (case preserved, compared exactly)' : 'String literal'],
-      ['Backslash escapes in strings', L.backslash ? 'Yes' : 'No (doubled quote only)' + (L.estr ? '; E\'...\' strings support escapes' : '')],
-      ['Dollar quoting', L.dollar === 'tag' ? '$$...$$ and $tag$...$tag$' : L.dollar === 'plain' ? '$$...$$' : 'No'],
+      ['Backslash escapes in strings', (L.backslash ? 'Yes' : 'No (doubled quote only)' + (L.estr ? '; E\'...\' strings support escapes' : '')) + unv('backslash', d.id)],
+      ['Dollar quoting', (L.dollar === 'tag' ? '$$...$$ and $tag$...$tag$' : L.dollar === 'plain' ? '$$...$$' : 'No') + unv('dollar', d.id)],
       ['Other quoting', [L.backtick ? 'backtick identifiers' : '', L.bracket ? '[bracket] identifiers' : '', L.qquote ? "q'[...]' alternative quoting" : '', L.triple ? 'triple-quoted strings' : '', L.rawPrefix ? "r'' raw strings" : ''].filter(Boolean).join(', ') || 'None'],
       ['Script delimiters', [L.go ? 'GO batch separator' : '', L.slash ? '/ on its own line ends a PL/SQL block' : '', L.delimiterCmd ? 'DELIMITER command' : ''].filter(Boolean).join(', ') || 'Semicolon'],
       ['Optimizer hints', L.hints ? L.hints + ' hint comments are treated as PERFORMANCE changes, never cosmetic' : 'No hint comment syntax; comments are cosmetic'],
       ['Executable comments', L.execComment ? '/*! ... */ comments are executed by MySQL and treated as LOGIC' : 'None']
     ];
-    html += '<h3>Lexical rules the engine applies</h3><table class="data"><tbody>' + feats.map(function (f) { return '<tr><th scope="row">' + esc(f[0]) + '</th><td>' + esc(f[1]) + '</td></tr>'; }).join('') + '</tbody></table>';
+    html += '<h3>Lexical rules the engine applies</h3><table class="data"><tbody>' + feats.map(function (f) { return '<tr><th scope="row">' + esc(f[0]) + '</th><td>' + markUnverified(f[1]) + '</td></tr>'; }).join('') + '</tbody></table>' +
+      '<p class="meta">Rows marked unverified follow the base family behaviour because the member-specific documentation could not be confirmed. If a script relies on one of these behaviours (for example nested block comments), confirm it against the vendor documentation before trusting a Formatting only verdict.</p>';
     html += '<p class="meta">' + esc(NOTES.method) + ' All notes retrieved ' + esc(NOTES.retrieved) + '.</p>';
     html += '<h3>Function equivalents (' + NOTES.functions.length + ' pairs)</h3><p><label>Compare ' + esc(FORM_LABEL[mine]) + ' with <select id="notesOther">' +
       FORM_KEYS.filter(function (k) { return k !== mine; }).map(function (k) { return '<option value="' + k + '"' + (k === otherSel ? ' selected' : '') + '>' + FORM_LABEL[k] + '</option>'; }).join('') +

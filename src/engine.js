@@ -564,7 +564,7 @@
       nameAt = p + 1;
     } else if (f === 'CREATE' || (f === 'ALTER' && /^(PROCEDURE|PROC|FUNCTION|TRIGGER|VIEW|PACKAGE)$/.test(w[1] || ''))) {
       var i = 1;
-      while (i < w.length && CREATE_MODIFIERS[w[i]] && !(w[i] === 'SET' && false)) {
+      while (i < w.length && CREATE_MODIFIERS[w[i]]) {
         if ((w[i] === 'DEFINER' || w[i] === 'ALGORITHM') && w[i + 1] === '=') { i += 3; while (i < w.length && (w[i] === '@' || sig[i].t === 'qid' || sig[i].t === 'str' || sig[i].t === 'var') && !/^(VIEW|PROCEDURE|FUNCTION|TRIGGER)$/.test(w[i])) i++; continue; }
         i++;
       }
@@ -762,7 +762,7 @@
         var top = frames.length === 1;
         if (!bodyStarted) {
           if (t.t === 'dopen') { bodyStarted = true; reg = 'body'; }
-          else if (top && (U === 'AS' || U === 'IS') && prevU !== 'EXECUTE' && !(U === 'AS' && st.kind === 'trigger' && false)) {
+          else if (top && (U === 'AS' || U === 'IS') && prevU !== 'EXECUTE') {
             bodyStarted = true;
             reg = d.family === 'oracle' ? 'declare' : 'body';
           } else if (top && U === 'BEGIN') { bodyStarted = true; reg = 'body'; }
@@ -917,7 +917,7 @@
       var a = arr[i];
       if (a.k === 'P:(' && m[i] > i) { i = m[i]; continue; }
       if (a.k === 'P:,') info.comma = true;
-      else if (a.k === 'K:OR' || a.k === 'O:||' && false) info.or = true;
+      else if (a.k === 'K:OR') info.or = true;
       else if (a.k === 'K:BETWEEN') between++;
       else if (a.k === 'K:AND') { if (between > 0) between--; else info.and = true; }
     }
@@ -944,7 +944,7 @@
         var ok = false;
         // A: parenthesised atom in an expression position
         if (isAtomRange(arr, i + 1, j) && pv && (ctypeOf(pv.k) === 'O' && pv.k !== 'O:::' || (ctypeOf(pv.k) === 'K' && ATOM_PREV_K[pv.w]) ||
-            (pv.k === 'P:,' && arr[i].fn && arr[i].fn !== 'I' && arr[i].fn !== 'VALUES' && arr[i].fn !== 'IN' && ctypeOf('F:') === 'F' && !KEYWORDS[arr[i].fn])) &&
+            (pv.k === 'P:,' && arr[i].fn && arr[i].fn !== 'I' && arr[i].fn !== 'VALUES' && arr[i].fn !== 'IN' && !KEYWORDS[arr[i].fn])) &&
             !(nx && (nx.k === 'P:(' || nx.k === 'P:.' || nx.k === 'P:['))) ok = true;
         // B: double parentheses ((x)) where x is not a row (no top level comma)
         if (!ok && arr[i + 1].k === 'P:(' && m[i + 1] === j - 1) {
@@ -1588,7 +1588,6 @@
         if (nx === 'K:CATCH') { closeTo(['CATCH'], i); i++; continue; }
         if (nx === 'K:CASE') { closeTo(['CASE'], i); i++; continue; }
         closeTo(['BEGIN', 'CASE', 'EXCEPTION'], i);
-        if (top().type === 'BEGIN' && stack.length > 1 && false) stack.pop();
         continue;
       }
       if (k === 'K:CASE') { push('CASE', i); continue; }
