@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 /*
- * Inside SQL test harness. Plain Node, no framework: node tests/run.js
+ * InsideSQL test harness. Plain Node, no framework: node tests/run.js
  * Loads the engine block (between ENGINE:BEGIN and ENGINE:END markers) from
- * inside-sql.html (the deliverable) or, before the first build, src/engine.js.
+ * insidesql.html (the deliverable) or, before the first build, src/engine.js.
  */
 'use strict';
 var fs = require('fs');
@@ -10,10 +10,10 @@ var path = require('path');
 var vm = require('vm');
 
 var root = path.join(__dirname, '..');
-var htmlPath = path.join(root, 'inside-sql.html');
+var htmlPath = path.join(root, 'insidesql.html');
 var srcPath = path.join(root, 'src', 'engine.js');
 var source = fs.existsSync(htmlPath) ? fs.readFileSync(htmlPath, 'utf8') : fs.readFileSync(srcPath, 'utf8');
-var from = fs.existsSync(htmlPath) ? 'inside-sql.html' : 'src/engine.js';
+var from = fs.existsSync(htmlPath) ? 'insidesql.html' : 'src/engine.js';
 var m = /\/\* ENGINE:BEGIN \*\/([\s\S]*?)\/\* ENGINE:END \*\//.exec(source);
 if (!m) { console.error('Engine markers not found in ' + from); process.exit(2); }
 var sandbox = { console: console, performance: { now: function () { return Number(process.hrtime.bigint()) / 1e6; } } };
@@ -485,7 +485,7 @@ t('Performance: 5,000 lines per side', function () {
 });
 
 /* ------------------------------------------------------------------ */
-console.log('\nInside SQL tests (engine from ' + from + ')');
+console.log('\nInsideSQL tests (engine from ' + from + ')');
 console.log('  passed:  ' + pass);
 console.log('  failed:  ' + fail);
 if (skipped) console.log('  skipped: ' + skipped + ' (real parser bundle not found; run `npm install --no-save node-sql-parser@5.4.0` or set SQLC_PARSER to its umd/postgresql.umd.js)');

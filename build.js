@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /*
- * build.js: produces the single self-contained inside-sql.html from src/.
+ * build.js: produces the single self-contained insidesql.html from src/.
  * No dependencies and no build tooling: it only inlines text files.
  *
  *   src/template.html   page skeleton with placeholders
@@ -41,6 +41,10 @@ Object.keys(parts).forEach(function (k) {
 });
 if (html.indexOf('ENGINE:BEGIN') < 0 || html.indexOf('ENGINE:END') < 0) throw new Error('Engine markers missing');
 
-var out = path.join(__dirname, 'inside-sql.html');
-fs.writeFileSync(out, html);
-console.log('Wrote ' + path.relative(process.cwd(), out) + ' (' + Math.round(html.length / 1024) + ' KB)');
+// insidesql.html is the downloadable file; index.html is the same page for GitHub Pages
+// (served from the main branch root, with .nojekyll so Pages does not run Jekyll).
+['insidesql.html', 'index.html'].forEach(function (name) {
+  var out = path.join(__dirname, name);
+  fs.writeFileSync(out, html);
+  console.log('Wrote ' + path.relative(process.cwd(), out) + ' (' + Math.round(html.length / 1024) + ' KB)');
+});
