@@ -1,7 +1,7 @@
 /*
  * Browser verification with Playwright (Chromium).
  *   node tests/browser.js [outDir]
- * - loads sql-compare.html from disk
+ * - loads inside-sql.html from disk
  * - serves the node-sql-parser CDN URL from a local npm copy when
  *   SQLC_PARSER_DIR points at node-sql-parser/umd (otherwise the CDN is
  *   blocked, which exercises the fallback path)
@@ -18,7 +18,7 @@ var root = path.join(__dirname, '..');
 var outDir = process.argv[2] || path.join(root, 'tests', 'output');
 fs.mkdirSync(outDir, { recursive: true });
 var parserDir = process.env.SQLC_PARSER_DIR || path.join(__dirname, '..', 'node_modules', 'node-sql-parser', 'umd');
-var url = 'file://' + path.join(root, 'sql-compare.html');
+var url = 'file://' + path.join(root, 'inside-sql.html');
 
 var results = [], failures = 0;
 function check(name, ok, detail) {
@@ -42,13 +42,13 @@ async function session(browser, opts) {
   return { ctx: ctx, page: page, log: log };
 }
 async function verdict(page) {
-  await page.waitForFunction(function () { var s = window.__sqlCompare && window.__sqlCompare.state; return s && s.res && !s.running; }, null, { timeout: 30000 });
-  return page.evaluate(function () { return window.__sqlCompare.state.res.summary.verdict; });
+  await page.waitForFunction(function () { var s = window.__insideSql && window.__insideSql.state; return s && s.res && !s.running; }, null, { timeout: 30000 });
+  return page.evaluate(function () { return window.__insideSql.state.res.summary.verdict; });
 }
 async function waitAst(page) {
-  await page.waitForFunction(function () { var r = window.__sqlCompare.state.res; return r && r.ast; }, null, { timeout: 20000 });
+  await page.waitForFunction(function () { var r = window.__insideSql.state.res; return r && r.ast; }, null, { timeout: 20000 });
   await page.waitForTimeout(150);
-  return page.evaluate(function () { return window.__sqlCompare.state.res.ast; });
+  return page.evaluate(function () { return window.__insideSql.state.res.ast; });
 }
 
 (async function () {
@@ -142,12 +142,12 @@ async function waitAst(page) {
 
     // storage: only dialect and theme
     var keys = await page.evaluate(function () { return Object.keys(localStorage); });
-    check('localStorage holds only dialect and theme', keys.every(function (k) { return /^sqlcompare\.(dialect|theme)$/.test(k); }), keys.join(','));
+    check('localStorage holds only dialect and theme', keys.every(function (k) { return /^insidesql\.(dialect|theme)$/.test(k); }), keys.join(','));
 
     // 5,000 line benchmark
     await page.click('#genBtn');
-    await page.waitForFunction(function () { return window.__sqlCompareBenchmark; }, null, { timeout: 60000 });
-    var bench = await page.evaluate(function () { return window.__sqlCompareBenchmark; });
+    await page.waitForFunction(function () { return window.__insideSqlBenchmark; }, null, { timeout: 60000 });
+    var bench = await page.evaluate(function () { return window.__insideSqlBenchmark; });
     check('5,000 line benchmark completed in a worker', bench.lines === 5000 && bench.where === 'worker', JSON.stringify(bench));
     var t0 = Date.now();
     await page.evaluate(function () { var a = document.getElementById('paneA'); a.scrollTop = a.scrollHeight / 2; a.dispatchEvent(new Event('scroll')); });
@@ -159,7 +159,7 @@ async function waitAst(page) {
     check('panes scroll in sync', synced[0] === 4000 && synced[1] === 4000, JSON.stringify(synced));
 
     // cap message
-    await page.evaluate(function () { var a = new Array(20002).join('SELECT 1;\n'); document.getElementById('srcA').value = a; document.getElementById('srcB').value = a; window.__sqlCompare.compare(); });
+    await page.evaluate(function () { var a = new Array(20002).join('SELECT 1;\n'); document.getElementById('srcA').value = a; document.getElementById('srcB').value = a; window.__insideSql.compare(); });
     var alertText = await page.textContent('#alertBox');
     check('cap shows a clear message', /above the analysis cap/.test(alertText), alertText.slice(0, 90));
 

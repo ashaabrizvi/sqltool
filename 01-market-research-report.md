@@ -1,4 +1,4 @@
-# SQL Compare: market research report
+# Inside SQL: market research report
 
 Prepared 2026-12-15 for a browser-only tool that separates cosmetic SQL changes from logic changes.
 
@@ -8,10 +8,10 @@ Prepared 2026-12-15 for a browser-only tool that separates cosmetic SQL changes 
 
 - **No credible market size for SQL diff tools exists.** No analyst publishes one; three syndicated "database comparison software" reports contradict each other and size schema and data comparison, so they were rejected [1, 2, 3; 2026-12-15]; proxies are used.
 - **Proxies:** about 58% of 2026 Stack Overflow survey respondents use SQL (published 6 October 2026) [4; 2026-12-15]; Redgate passed USD 100M ARR in July 2024 [5; 2026-12-15]; dbt Labs did so in February 2025 [6; 2026-12-15].
-- **Nobody does what SQL Compare does.** Text diff tools ignore whitespace or case by option with no SQL meaning; schema tools compare database objects, usually for one engine; sqlglot has a true AST diff but is a Python library; AI reviewers give model opinions. Beyond Compare comes closest, sorting differences into important and unimportant, but its grammar is lexical (unverified) [7; 2026-12-15].
+- **Nobody does what Inside SQL does.** Text diff tools ignore whitespace or case by option with no SQL meaning; schema tools compare database objects, usually for one engine; sqlglot has a true AST diff but is a Python library; AI reviewers give model opinions. Beyond Compare comes closest, sorting differences into important and unimportant, but its grammar is lexical (unverified) [7; 2026-12-15].
 - **The gap:** label each change between two SQL versions, in a named dialect, as cosmetic or logic with a visible rule id; say "Formatting only" only when provable; never send the SQL anywhere.
 - **User need is real but indirect:** reformatted procedures flooding schema compares [8; 2026-12-15], linter fixes that corrupt SQL [9; 2026-12-15], a removed WHERE clause that passed review [10; 2026-12-15]. No interviews or willingness-to-pay data exist yet.
-- **Main risks:** the name is already used by Redgate's paid product [11; 2026-12-15] and a free Aiven tool [12; 2026-12-15] (trademark status not checked); a wrong "Formatting only" verdict could ship a logic change; SQL equivalence is undecidable in general [13; 2026-12-15].
+- **Main risks:** the working name "SQL Compare" clashed with Redgate's paid product [11; 2026-12-15] and a free Aiven tool [12; 2026-12-15], so the product is now Inside SQL (clearance search still to run); a wrong "Formatting only" verdict could ship a logic change; SQL equivalence is undecidable in general [13; 2026-12-15].
 - **Dialects:** of 17 non-base picker members, 7 are confirmed, 9 partially fit and 1 (DuckDB under SQLite) is questionable. All 26 entries were kept with sourced, dated notes.
 
 ## 2. Market landscape
@@ -51,7 +51,7 @@ Prices are list prices as extracted; "not public" means none on the vendor page.
 | GitHub Copilot review | AI review | Model judgement | $19 Business, $39 Enterprise per user/month; AI Credits from 2026-06-01 | Commercial | GitHub organisations | [65, 66; 2026-12-15] |
 | CodeRabbit | AI review | Model judgement | From $1 per review for new customers since 2026-12-07 | Commercial | Engineering teams | [67; 2026-12-15] |
 | Graphite, Sourcery, Qodo | AI review | Model judgement | $20 to $40 (Graphite), $12 to $24 (Sourcery) per user/month; Qodo credits from $30/month | Commercial | Engineering teams | [68, 69, 70; 2026-12-15] |
-| SQL Compare | SQL text diff | 98 dialect-aware rules, rule id per finding | Not set | One offline HTML file | SQL reviewers, 26 dialects | Product build |
+| Inside SQL | SQL text diff | 98 dialect-aware rules, rule id per finding | Not set | One offline HTML file | SQL reviewers, 26 dialects | Product build |
 
 ## 3. Competitor profiles
 
@@ -75,7 +75,7 @@ Prices are list prices as extracted; "not public" means none on the vendor page.
 
 ## 4. Gap analysis
 
-| Capability | Text diff tools | Schema compare | sqlglot | AI reviewers | SQL Compare |
+| Capability | Text diff tools | Schema compare | sqlglot | AI reviewers | Inside SQL |
 |---|---|---|---|---|---|
 | Compares two SQL texts | Yes | No (objects) | Yes | Yes | Yes |
 | Dialect-aware tokenizing and case folding | No | One engine | Yes (library) | Not deterministic | 26 dialects |
@@ -86,11 +86,11 @@ Prices are list prices as extracted; "not public" means none on the vendor page.
 
 Absence entries rest on what the research found (unverified).
 
-1. **Dialect-aware classification of SQL text.** Ignoring case or comments blindly is unsafe: case and quoting change meaning in Snowflake, PostgreSQL and Redshift [81, 82, 83; 2026-12-15], and MySQL `/*! ... */` comments are executed [84; 2026-12-15]. SQL Compare's tokenizer handles documented nested comments, backslash escapes, dollar quoting, Oracle q-quotes, bracket and backtick identifiers, GO, / and DELIMITER, and keeps hints and executable comments apart from plain comments. Case folding follows each dialect (MySQL lower_case_table_names, T-SQL collation and BigQuery dataset case are settings).
-2. **Visible rule ids.** Competitors ignore formatting silently. SQL Compare drives every finding from one 98-rule table (id, dialects, category, risk, plain English template, rationale) and shows the id, so reviewers can check or dispute it.
-3. **Honest depth labels.** No competitor found says "I could not prove this". SQL Compare gives "Formatting only" only when every change matches a proven cosmetic rule at sufficient depth; otherwise "Logic changed" or "Needs review", with an AST analysis, Token analysis or Limited badge.
-4. **Browser-only privacy.** AI reviewers and web diffs receive the code; desktop tools need installing. SQL Compare is one HTML file; its engine runs in a Web Worker from a Blob URL, and a Content-Security-Policy with connect-src 'none' blocks network connections. Nothing is uploaded, tracked or stored without opt-in.
-5. **Procedure internals, DDL, reorders, speed.** Redgate users cannot separate the formatting part of a mixed procedure change [8, 85; 2026-12-15]. SQL Compare diffs procedure bodies with the same rules, gives a structured DDL diff, and accepts only provable reorders: independent CTEs, commutative AND/OR chains passing a purity check, GROUP BY lists. 5,000 lines per side take about 250 ms engine time (about 300 ms end to end) in headless Chromium, with no warehouse, CI job or account.
+1. **Dialect-aware classification of SQL text.** Ignoring case or comments blindly is unsafe: case and quoting change meaning in Snowflake, PostgreSQL and Redshift [81, 82, 83; 2026-12-15], and MySQL `/*! ... */` comments are executed [84; 2026-12-15]. Inside SQL's tokenizer handles documented nested comments, backslash escapes, dollar quoting, Oracle q-quotes, bracket and backtick identifiers, GO, / and DELIMITER, and keeps hints and executable comments apart from plain comments. Case folding follows each dialect (MySQL lower_case_table_names, T-SQL collation and BigQuery dataset case are settings).
+2. **Visible rule ids.** Competitors ignore formatting silently. Inside SQL drives every finding from one 98-rule table (id, dialects, category, risk, plain English template, rationale) and shows the id, so reviewers can check or dispute it.
+3. **Honest depth labels.** No competitor found says "I could not prove this". Inside SQL gives "Formatting only" only when every change matches a proven cosmetic rule at sufficient depth; otherwise "Logic changed" or "Needs review", with an AST analysis, Token analysis or Limited badge.
+4. **Browser-only privacy.** AI reviewers and web diffs receive the code; desktop tools need installing. Inside SQL is one HTML file; its engine runs in a Web Worker from a Blob URL, and a Content-Security-Policy with connect-src 'none' blocks network connections. Nothing is uploaded, tracked or stored without opt-in.
+5. **Procedure internals, DDL, reorders, speed.** Redgate users cannot separate the formatting part of a mixed procedure change [8, 85; 2026-12-15]. Inside SQL diffs procedure bodies with the same rules, gives a structured DDL diff, and accepts only provable reorders: independent CTEs, commutative AND/OR chains passing a purity check, GROUP BY lists. 5,000 lines per side take about 250 ms engine time (about 300 ms end to end) in headless Chromium, with no warehouse, CI job or account.
 
 ## 5. User needs
 
@@ -164,7 +164,7 @@ Nine members use a neighbouring parser grammar as an approximation, and the prod
 
 **Legal**
 
-- *Trademark.* "SQL Compare" names Redgate's paid product [11; 2026-12-15] and Aiven's free tool [12; 2026-12-15]. Registration status was not checked (unverified). Seek legal clearance or a distinct name before launch; keep vendor names in the picker as plain text, no logos.
+- *Trademark.* The working name "SQL Compare" names Redgate's paid product [11; 2026-12-15] and Aiven's free tool [12; 2026-12-15], so the product was renamed **Inside SQL** (decided 2026-12-15). A clearance search for "Inside SQL" has not been run yet (unverified); do it before launch. Keep vendor names in the picker as plain text, no logos.
 - *CDN licences.* The optional AST cross-check loads node-sql-parser 5.4.0 (Apache-2.0) from cdn.jsdelivr.net with Subresource Integrity and a timeout. jsDelivr's terms were not reviewed; bundling the parser would bring Apache-2.0 notice duties.
 - *Liability for a wrong "Formatting only" verdict.* A logic change labelled cosmetic could ship and corrupt data, as in the missed WHERE clause case [10; 2026-12-15]. The design already requires every change to match a proven rule at sufficient depth and defaults to "Needs review". Add a no-warranty statement and a way to report a wrong rule by id.
 - *Upstream licence changes.* Liquibase Community moved to FSL-1.1-ALv2, which its maker says is not OSI open source, in September 2025 [45; 2026-12-15]; Datafold archived data-diff on 17 May 2024 [77; 2026-12-15]; migra was archived [54; 2026-12-15]. The parser dependency carries the same risk; the pinned, integrity-checked version protects this build, and the engine works without it.
@@ -183,7 +183,7 @@ Nine members use a neighbouring parser grammar as an approximation, and the prod
 
 ## 8. Positioning
 
-**Positioning statement:** SQL Compare tells you, privately in your browser, whether two versions of SQL differ only in formatting or in logic, and shows the rule behind every call.
+**Positioning statement:** Inside SQL tells you, privately in your browser, whether two versions of SQL differ only in formatting or in logic, and shows the rule behind every call.
 
 **Who it is for:**
 

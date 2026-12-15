@@ -1,0 +1,64 @@
+# CI: engine tests, build freshness, text and privacy checks, browser checks.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # No package.json on purpose: the tool has no build dependencies.
+      # The parser enables the 3 real-parser cases; Playwright runs the browser checks.
+      - name: Install test dependencies
+        run: npm install --no-save --no-package-lock node-sql-parser@5.4.0 playwright@1
+
+      - name: Built HTML is up to date with src/
+        run: |
+          node build.js
+          git diff --exit-code -- inside-sql.html || { echo "::error::inside-sql.html is stale. Run 'node build.js' and commit the result."; exit 1; }
+
+      - name: Engine tests
+        run: node tests/run.js
+
+      - name: No em or en dashes in deliverables
+        run: |
+          node -e "
+          const fs=require('fs'),path=require('path');let bad=[];
+          (function walk(d){for(const f of fs.readdirSync(d)){if(['.git','node_modules'].includes(f))continue;const p=path.join(d,f);
+          if(fs.statSync(p).isDirectory())walk(p);else if(/\.(md|html|js|css|json|py|yml)$/.test(f)&&/[\u2013\u2014]/.test(fs.readFileSync(p,'utf8')))bad.push(p);}})('.');
+          if(bad.length){console.error('Em or en dash found in: '+bad.join(', '));process.exit(1);}console.log('No dashes found');"
+
+      - name: No network APIs in the page
+        run: |
+          if grep -nE '\bfetch\(|XMLHttpRequest|sendBeacon|WebSocket|EventSource' inside-sql.html ; then
+            echo "::error::Network API found in inside-sql.html"; exit 1
+          fi
+          grep -q "connect-src 'none'" inside-sql.html
+
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Browser checks
+        run: node tests/browser.js tests/output
+
+      - name: Upload screenshots and exports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: browser-check-output
+          path: tests/output
+          if-no-files-found: ignore
