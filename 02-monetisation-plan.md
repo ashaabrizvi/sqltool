@@ -1,4 +1,4 @@
-# SQL Compare: monetisation plan
+# Inside SQL: monetisation plan
 
 Date: 2026-12-15. Inputs: the competitor and market research notes gathered on 2026-12-15. No new web research was done for this plan.
 
@@ -12,7 +12,7 @@ How to read the numbers:
 
 **One line:** paste the original and modified SQL and see in seconds whether only formatting changed or the logic changed, with a rule id for every decision, without the SQL ever leaving your machine.
 
-Competitors handle "cosmetic versus logic" through ignore options on a text or schema diff (Redgate, dbForge, DataGrip, Diffchecker, Beyond Compare) or through LLM judgement (Copilot, CodeRabbit, Graphite, Sourcery, Qodo). None documents a deterministic SQL classifier. SQL Compare says "Formatting only" only when proven under stated rules; otherwise "Logic changed" or "Needs review".
+Competitors handle "cosmetic versus logic" through ignore options on a text or schema diff (Redgate, dbForge, DataGrip, Diffchecker, Beyond Compare) or through LLM judgement (Copilot, CodeRabbit, Graphite, Sourcery, Qodo). None documents a deterministic SQL classifier. Inside SQL says "Formatting only" only when proven under stated rules; otherwise "Logic changed" or "Needs review".
 
 | Segment | Pain (sourced) | What they get |
 |---|---|---|
@@ -78,7 +78,7 @@ Engine licence: FSL-1.1-ALv2 keeps the code readable while blocking resold clone
 
 **Integrations (same engine, no changes):**
 
-- **CLI** on npm: `npx sqlcompare old.sql new.sql`, git range mode, exit code 0 for formatting only, 1 for logic changed, 2 for needs review.
+- **CLI** on npm: `npx insidesql old.sql new.sql`, git range mode, exit code 0 for formatting only, 1 for logic changed, 2 for needs review.
 - **GitHub Action** listed on GitHub Marketplace: runs in the customer's runner, writes a job summary table, optional label "sql: formatting only".
 - **VS Code extension** on the VS Code Marketplace and Open VSX (for VS Code forks). Command: "Compare with HEAD".
 - **dbt package and recipe:** a small dbt package plus a documented CI recipe that compares compiled SQL of modified models against the production manifest and marks models whose change is formatting only. This speaks directly to the `state:modified` limitation (docs.getdbt.com).
@@ -167,7 +167,7 @@ No cost in the research notes is sourced, so every figure below is an assumption
 | Marketplace listing fees: GitHub Marketplace, VS Code Marketplace, Open VSX; paid sales go through our own site | $0 (assumption) |
 | Accounting | $1,200 (assumption) |
 | Legal review: ToS, privacy policy, EULA, trademark clearance search | $3,000 one-off (assumption) |
-| Trademark filing, 1 class (assumption), if a new name is chosen | $350 (assumption) |
+| Trademark filing for Inside SQL, 1 class (assumption) | $350 (assumption) |
 | Insurance: professional indemnity and cyber | $1,200 (assumption) |
 | Support mailbox | $6 per month x 12 = $72 (assumption) |
 | **Fixed total** | 240 + 20 + 399 + 50 + 0 + 1,200 + 3,000 + 350 + 1,200 + 72 = **$6,531** |
@@ -184,7 +184,7 @@ These exclude founder time and income tax. JetBrains Marketplace and Snowflake M
 
 This section is not legal advice. Have a qualified lawyer review it before paid launch.
 
-**Product name.** "SQL Compare" is the name of a Redgate product (red-gate.com/products/sql-compare) and Aiven also publishes a free "SQL Compare" tool (aiven.io/tools/sql-compare). Selling a paid SQL tool under the same name is a real trademark risk. Run a clearance search before day 1 and plan to launch paid tiers under a distinct name, keeping "SQL compare" only as a descriptive phrase in page text.
+**Product name.** The working name "SQL Compare" is already used by a Redgate product (red-gate.com/products/sql-compare) and by a free Aiven tool (aiven.io/tools/sql-compare), so the product is now named **Inside SQL** (decided 2026-12-15). A trademark clearance search for "Inside SQL" in the launch markets (registers and app marketplaces) has not been run yet; run it before day 1 and before buying the domain. "SQL compare" may still appear as a descriptive phrase in page text.
 
 **CDN and third-party licences.** node-sql-parser 5.4.0 is Apache-2.0. Keep its licence text and any NOTICE file in an "Open source notices" page linked from the tool, and include both in the Enterprise bundle that vendors it. Review jsDelivr's terms of use and privacy statement before launch (not covered by the research notes) and disclose in the privacy policy that the optional cross-check fetches from it. Pin the version with Subresource Integrity.
 
@@ -193,7 +193,7 @@ This section is not legal advice. Have a qualified lawyer review it before paid 
 **Terms of service.**
 
 - The tool processes SQL locally; we collect no SQL.
-- Verdicts are aids to review, not guarantees. Wording to use everywhere: "Formatting only means the two inputs are identical after the listed normalisation rules for the chosen dialect. SQL Compare cannot prove that two different queries are equivalent." This matches the research: general SQL equivalence is undecidable (Cosette, CIDR 2017).
+- Verdicts are aids to review, not guarantees. Wording to use everywhere: "Formatting only means the two inputs are identical after the listed normalisation rules for the chosen dialect. Inside SQL cannot prove that two different queries are equivalent." This matches the research: general SQL equivalence is undecidable (Cosette, CIDR 2017).
 - Liability capped at fees paid in the previous 12 months (assumption, confirm with counsel); no liability for data loss or production incidents.
 - Licence terms: seat definition, annual true-up, no resale.
 
@@ -207,7 +207,7 @@ Each threshold is an assumption set at roughly one third of the base case path.
 
 | Date | Measure | Threshold | Action |
 |---|---|---|---|
-| 2027-02-28 | Trademark clearance | Conflict found and no new name chosen | Delay paid launch; do not sell under a conflicting name |
+| 2027-02-28 | Trademark clearance | Clearance search finds a conflict for Inside SQL | Delay paid launch; do not sell under a conflicting name |
 | 2027-04-03 (day 90) | March visitors and active installs (Action plus extension) | Under 1,200 visitors (assumption) or under 25 installs (assumption) | Stop building paid features; keep the free tool; rework positioning |
 | 2027-04-03 | Paying accounts and MRR | Under 5 accounts (assumption) or under $150 MRR (assumption) | Pivot: drop Pro, sell only Team and Enterprise, or offer review as a consulting service |
 | 2027-06-30 | MRR | Under $600 (assumption; base path is $479 x (1 - 0.97^4) / 0.03 = $1,832) | Stop paid development; keep the tool free in maintenance mode |

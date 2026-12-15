@@ -1,5 +1,5 @@
 /* =====================================================================
-   SQL Compare UI
+   Inside SQL UI
    ---------------------------------------------------------------------
    Responsibilities: dialect picker, input handling, running the engine
    in a Web Worker (Blob URL, main thread fallback), the optional lazy
@@ -13,7 +13,7 @@
    ===================================================================== */
 (function () {
   'use strict';
-  var E = window.SQLCompareEngine;
+  var E = window.InsideSQLEngine;
   var $ = function (id) { return document.getElementById(id); };
   var RH = 20;                       // row height in px, matches --rh
   var BUFFER = 40;                   // rows rendered above and below the viewport
@@ -26,9 +26,9 @@
   /* Storage: dialect and theme only (plus SQL when the user opts in)    */
   /* ------------------------------------------------------------------ */
   var store = {
-    get: function (k) { try { return window.localStorage.getItem('sqlcompare.' + k); } catch (e) { return null; } },
-    set: function (k, v) { try { window.localStorage.setItem('sqlcompare.' + k, v); } catch (e) { /* storage unavailable */ } },
-    del: function (k) { try { window.localStorage.removeItem('sqlcompare.' + k); } catch (e) { /* storage unavailable */ } }
+    get: function (k) { try { return window.localStorage.getItem('insidesql.' + k); } catch (e) { return null; } },
+    set: function (k, v) { try { window.localStorage.setItem('insidesql.' + k, v); } catch (e) { /* storage unavailable */ } },
+    del: function (k) { try { window.localStorage.removeItem('insidesql.' + k); } catch (e) { /* storage unavailable */ } }
   };
 
   var state = {
@@ -114,7 +114,7 @@
     self.onmessage = function (e) {
       var m = e.data;
       try {
-        var r = self.SQLCompareEngine.analyze(m.a, m.b, { dialect: m.dialect, settings: m.settings,
+        var r = self.InsideSQLEngine.analyze(m.a, m.b, { dialect: m.dialect, settings: m.settings,
           onProgress: function (text, frac) { self.postMessage({ id: m.id, type: 'progress', text: text, frac: frac }); } });
         self.postMessage({ id: m.id, type: 'done', res: r });
       } catch (err) {
@@ -194,7 +194,7 @@
     renderAll();
     var t2 = performance.now();
     state.lastRunMs = Math.round(t2 - state.t0);
-    console.info('[SQL Compare] ' + fmt(res.a.lines) + ' + ' + fmt(res.b.lines) + ' lines, dialect ' + res.dialect + ', ' + where +
+    console.info('[Inside SQL] ' + fmt(res.a.lines) + ' + ' + fmt(res.b.lines) + ' lines, dialect ' + res.dialect + ', ' + where +
       ': engine ' + res.timings.totalMs + ' ms ' + JSON.stringify(res.timings) + ', end to end ' + state.lastRunMs + ' ms (render ' + Math.round(t2 - t1) + ' ms)');
     if (state.benchmark) { state.benchmark = false; reportBenchmark(res, state.lastRunMs); }
     // Optional AST cross check, lazily loaded. Never blocks the token result.
@@ -206,7 +206,7 @@
         if (P) {
           var ta = performance.now();
           try { E.applyAst(res, new P(), { budgetMs: 1500 }); } catch (e) { res.ast = { ran: false, reason: 'Parser error: ' + e.message }; }
-          console.info('[SQL Compare] AST cross check ' + Math.round(performance.now() - ta) + ' ms', res.ast && res.ast.stats);
+          console.info('[Inside SQL] AST cross check ' + Math.round(performance.now() - ta) + ' ms', res.ast && res.ast.stats);
         } else {
           res.ast = { ran: false, reason: 'Parser unavailable (' + parserState.status + '); token analysis applies.' };
         }
@@ -732,7 +732,7 @@
   /* ------------------------------------------------------------------ */
   /* Exports: built locally, saved with a Blob download                  */
   /* ------------------------------------------------------------------ */
-  function exportMeta() { return { generated: new Date().toISOString(), tool: 'SQL Compare' }; }
+  function exportMeta() { return { generated: new Date().toISOString(), tool: 'Inside SQL' }; }
   function download(name, mime, text) {
     var url = URL.createObjectURL(new Blob([text], { type: mime + ';charset=utf-8' }));
     var a = document.createElement('a');
@@ -743,7 +743,7 @@
   function doExport(kind) {
     if (!state.res) { $('exportMsg').textContent = 'Run a comparison first.'; return; }
     var stamp = new Date().toISOString().slice(0, 10);
-    var base = 'sql-compare-' + state.res.dialect + '-' + stamp;
+    var base = 'inside-sql-' + state.res.dialect + '-' + stamp;
     if (kind === 'md') download(base + '.md', 'text/markdown', E.toMarkdown(state.res, exportMeta()));
     if (kind === 'html') download(base + '.html', 'text/html', E.toHTML(state.res, exportMeta()));
     if (kind === 'json') download(base + '.json', 'application/json', E.toJSON(state.res, exportMeta()));
@@ -811,9 +811,9 @@
   }
   function reportBenchmark(res, ms) {
     var msg = 'Benchmark: ' + fmt(res.a.lines) + ' + ' + fmt(res.b.lines) + ' lines, ' + fmt(res.a.statements + res.b.statements) + ' statements, ' + fmt(res.items.length) + ' findings. Engine ' + res.timings.totalMs + ' ms, end to end ' + ms + ' ms.';
-    console.info('[SQL Compare] ' + msg);
+    console.info('[Inside SQL] ' + msg);
     announce(msg);
-    window.__sqlCompareBenchmark = { lines: res.a.lines, engineMs: res.timings.totalMs, endToEndMs: ms, timings: res.timings, where: state.runWhere };
+    window.__insideSqlBenchmark = { lines: res.a.lines, engineMs: res.timings.totalMs, endToEndMs: ms, timings: res.timings, where: state.runWhere };
   }
 
   /* ------------------------------------------------------------------ */
@@ -981,7 +981,7 @@
     updateCounts();
     compare();
     // test hook (read only): lets automated checks inspect the latest result
-    window.__sqlCompare = { state: state, compare: compare, setView: setView, go: go, gotoItem: gotoItem, generate: generate };
+    window.__insideSql = { state: state, compare: compare, setView: setView, go: go, gotoItem: gotoItem, generate: generate };
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
